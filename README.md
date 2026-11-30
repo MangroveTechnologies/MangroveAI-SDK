@@ -657,6 +657,13 @@ except APIError as e:
     print(f"[{e.status_code}] {e.code}: {e.message}")
 ```
 
+An HTTP 429 with `code="CALLER_LIMIT_REACHED"` raises `RateLimitError`
+immediately, even when automatic retries are enabled. This includes an
+organization's daily X read cap. The exception preserves `retry_after` and
+correlation information so the caller can schedule a later attempt; the SDK
+does not sleep until the allowance resets. Other transient 429 responses retain
+the configured retry behavior for idempotent methods.
+
 ## Pagination
 
 Paginated endpoints return `PaginatedResponse[T]`:

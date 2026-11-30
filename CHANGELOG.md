@@ -11,6 +11,12 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Return `CALLER_LIMIT_REACHED` HTTP 429 errors immediately instead of automatically
+  sleeping and retrying an exhausted provider allowance. Preserve `retry_after`
+  for caller scheduling; transient rate-limit retries remain unchanged.
+
 ### Python 2.8.0 candidate
 
 - Add `market_data.get_orderbook`, `get_orderbook_history`, `get_order_flow`,

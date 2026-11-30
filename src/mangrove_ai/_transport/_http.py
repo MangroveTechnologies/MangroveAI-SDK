@@ -81,13 +81,17 @@ class HttpTransport:
                     text=response.text,
                 )
 
-            retry_after = self._parse_retry_after(response)
+            error = self._build_error(response)
+            # A caller's allowance is exhausted, not transiently throttled. The
+            # reset can be hours away; leave scheduling that next read to them.
+            if response.status_code == 429 and error.code == "CALLER_LIMIT_REACHED":
+                raise error
             if self._retry.should_retry(response.status_code, attempt, method):
-                last_error = self._build_error(response)
-                self._retry.wait(attempt, retry_after)
+                last_error = error
+                self._retry.wait(attempt, error.retry_after)
                 continue
 
-            raise self._build_error(response)
+            raise error
 
         if last_error is not None:
             raise last_error

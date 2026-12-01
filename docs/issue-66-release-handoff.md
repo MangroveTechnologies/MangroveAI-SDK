@@ -2,7 +2,28 @@
 
 Issue: https://github.com/MangroveTechnologies/MangroveAI-SDK/issues/66
 
-## Current packages and source candidate (2026-11-25 UTC)
+## Current packages and patch candidate (2026-12-01 UTC)
+
+Python [`mangroveai` 2.8.0](https://pypi.org/project/mangroveai/2.8.0/)
+and npm [`@mangrove-ai/sdk` 1.5.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.5.0)
+are published from SDK source `46b4e0db95bda9e768b95224625099c54d209b78`.
+The [Python release](https://github.com/MangroveTechnologies/MangroveAI-SDK/releases/tag/v2.8.0)
+and [TypeScript release](https://github.com/MangroveTechnologies/MangroveAI-SDK/releases/tag/typescript-v1.5.0)
+include the market-data clients and async verdict fields from merged SDK94.
+The earlier November 25 checkpoint below predates those publications.
+
+Merged [SDK101](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/101)
+is source `185bc1e9b99a7b87188c6971465410098b3d23d2`. It returns terminal
+`CALLER_LIMIT_REACHED` HTTP 429 errors without retrying, preserving retry metadata
+and transient rate-limit retries. The native [preparation run](https://github.com/MangroveTechnologies/MangroveAI-SDK/actions/runs/46657136700)
+generated Python 2.8.1 on `codex/release-v2.8.1`; its bot could not open a PR, so
+the generated branch was recovered through the normal authenticated PR flow.
+The candidate still requires current-head CI, installed wheel/source checks,
+and human merge before publication via `release.yml version=2.8.1` from main.
+No TypeScript release is needed. Registry readback confirms 2.8.1 is absent;
+preparation does not publish a package or tag.
+
+## Historical packages and source candidate (2026-11-25 UTC)
 
 Registry readback confirms Python [`mangroveai` 2.7.0](https://pypi.org/project/mangroveai/2.7.0/)
 and npm [`@mangrove-ai/sdk` 1.4.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.4.0).

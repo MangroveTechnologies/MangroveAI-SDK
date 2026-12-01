@@ -9,18 +9,17 @@ separate product, not the TypeScript version of this API.
 
 ## Choose a client
 
-Python [`mangroveai` 2.7.0](https://pypi.org/project/mangroveai/2.7.0/)
-and npm `@mangrove-ai/sdk` 1.4.0 are published (registry readback November 25,
-2026). Python already includes `strategies.local_deployment`, and the flat
-legacy shim from merged [PR83](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/83)
-is published in 2.4.2. Merged [PR84](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/84)
-includes the contract and serialization changes from closed
-[PR85](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/85) and optional
-signal metadata. The current contract includes the four market-data reads from
-[SDK99](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/99), matching
-the clean API export at `64b6ade32bdab339be7e141d335e0e18713f4122`.
-Package publication follows human review of the prepared Python 2.8.0 version
-and serving API/Oracle contract acceptance. See the [release handoff](docs/issue-66-release-handoff.md).
+Python [`mangroveai` 2.8.0](https://pypi.org/project/mangroveai/2.8.0/)
+and npm [`@mangrove-ai/sdk` 1.5.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.5.0)
+are published (registry readback December 1, 2026). They include the four
+[book, flow, and liquidation-level reads](docs/bitcoin-market-data.md) and async
+backtest `verdict` and `failed_checks` fields from merged
+[SDK94](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/94).
+Python 2.8.1 is the unpublished patch candidate for
+[SDK101](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/101):
+terminal daily provider-cap errors return immediately without automatic retry.
+See the [release handoff](docs/issue-66-release-handoff.md) for provenance and
+historical package and contract checkpoints.
 
 | Product and language | Registry package | Import | Guide |
 |---|---|---|---|
@@ -28,19 +27,9 @@ and serving API/Oracle contract acceptance. See the [release handoff](docs/issue
 | MangroveAI TypeScript / Node.js 20+ | npm `@mangrove-ai/sdk` 1.x | `import { MangroveAI } from '@mangrove-ai/sdk'` | [TypeScript SDK guide](packages/typescript/README.md) |
 | MangroveMarkets TypeScript | npm `@mangrove-ai/markets` | `import { MangroveClient } from '@mangrove-ai/markets'` | [Markets SDK guide](https://github.com/MangroveTechnologies/MangroveMarkets/tree/main/packages/sdk) |
 
-Check the [AI 1.1.0 npm release](https://registry.npmjs.org/@mangrove-ai%2fsdk/1.1.0)
-and [TypeScript GitHub Release](https://github.com/MangroveTechnologies/MangroveAI-SDK/releases/tag/typescript-v1.1.0)
-for availability; a source version does not establish publication. The
-[TypeScript guide](packages/typescript/README.md) covers registry and reviewed
-archive installation. Dated publication checkpoints are in the [release handoff](docs/issue-66-release-handoff.md).
-Python source version 2.8.0 and TypeScript source version 1.5.0 are prepared;
-published 2.7.0 and 1.4.0 remain unchanged.
-
-This branch also adds unreleased async `verdict` and `failed_checks` fields from
-[API1591](https://github.com/MangroveTechnologies/MangroveAI/pull/1591). The
-version numbers follow merged [SDK100](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/100);
-its separate publication does not include this unmerged branch. Verdict publication
-requires its own reviewed release after source merge. Never reuse a published version.
+The [TypeScript guide](packages/typescript/README.md) covers registry and reviewed
+archive installation. Package publication and actual backend serving acceptance
+are separate checks; source version numbers alone do not establish either.
 
 **Breaking product boundary:** published `@mangrove-ai/sdk` 0.1.2, 0.2.0 and 0.3.0
 are historical Markets clients. The new 1.0.0 package is MangroveAI and does not

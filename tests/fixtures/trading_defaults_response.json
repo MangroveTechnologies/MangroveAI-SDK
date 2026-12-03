@@ -8,6 +8,15 @@
     "net_execution_defaults": {
         "taker_fee_rate": 0.008
     },
+    "backtest_execution_costs": {
+        "fee_models": {
+            "crypto_spot": "kraken_pro_spot_2026_07_09",
+            "us_equity": "us_equity_regulatory_2026",
+            "us_futures": "us_micro_futures_2026_12"
+        },
+        "slippage_model": "sqrt_impact_2026_12",
+        "cost_floor_bps": 5
+    },
     "risk_management": {
         "max_risk_per_trade": 0.01,
         "reward_factor": 2,
@@ -50,7 +59,7 @@
         "weekly_momentum_limit": 3,
         "cooldown_model": "trades",
         "circuit_breaker": {
-            "consecutive_loss_limit": 2,
+            "consecutive_loss_limit": 3,
             "loss_amount_pct": 0.06,
             "pause_bars": 36,
             "drawdown_pause_bars": 72,

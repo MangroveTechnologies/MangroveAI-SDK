@@ -5,6 +5,14 @@ and TypeScript clients. `provenance.json` records the backend source commit,
 source hashes and exported-document hashes. No real user, API key, session token
 or account record belongs here.
 
+The current inputs are an offline export of clean combined engine source
+`4fb18f5499782e84b9291989ab731eff005d96ed`, comprising MangroveAI PRs
+1682, 1683, 1684, 1686, and 1687. The default and bars response fixtures come
+from that same source. These are dependent source candidates; merge the engine
+PRs before this refresh. No package or service has been promoted by this change.
+The REST export also includes the already-merged optional `additional_response`
+field on strategy updates. The Oracle proxy contract is unchanged.
+
 The Bitcoin market-data refresh is exported from clean API source
 `1812a42cbb6d0754c55c93af99ae81c03e9e33fc`. It adds four public GET operations:
 order-book snapshot, order-book history, trade flow, and reported Hyperliquid
@@ -44,16 +52,19 @@ Explicit bars/legacy objects remain transport-compatible. The shared default
 fixture comes from the offline producer service identified in `provenance.json`; the separate bars fixture
 comes from the same service with explicit `cooldown_model="bars"` and verifies
 legacy response compatibility without claiming a public mode selector. Both
-fixtures carry the producer's default of two consecutive losses. These authoring
+fixtures carry the producer's default of three consecutive losses. These authoring
 declarations do not add a client-side trading gate; the legacy transport escape
 hatch and server-owned risk decisions remain unchanged.
 
 The reviewed producer candidate defaults new strategies to
 `volatility_tolerance=0.75` and `reward_basis="net_execution_costs"`.
-A protected configuration that states no `taker_fee_rate` is costed by the
-server at its canonical `net_execution_defaults.taker_fee_rate` (0.008), and
-the fixed-cost exchange model runs without network fees unless they are
-requested. Native Oracle replays additionally accept a historical profile in
+A new unseeded v2 backtest with no stated fee, slippage, or execution-cost
+profile uses the server's venue fee schedule and volume-based slippage, with
+a 5 bps per-fill cost floor. Explicit flat costs and saved fee settings retain
+their meaning. Seeded positions without a historical cost ledger retain fixed
+costs, and the response discloses that choice. Live fixed-cost evaluation still
+resolves an unstated fee from `net_execution_defaults.taker_fee_rate` (0.008)
+and runs without network fees unless requested. Native Oracle replays additionally accept a historical profile in
 `execution_config.execution_costs`; the translated helpers do not forward that
 profile or `replay_policy`. These inputs belong to Mangrove's calculation, not an SDK
 estimate. The SDK does not invent a zero fee or derive a stop locally.

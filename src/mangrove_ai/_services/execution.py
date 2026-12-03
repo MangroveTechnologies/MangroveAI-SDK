@@ -197,6 +197,10 @@ class ExecutionService(BaseService):
         ``closed_positions`` list and set the complete-history marker to True.
         These fields belong inside the strategy, not the outer request. Retry
         delivery with stable position IDs until acknowledged in risk state.
+        Include each close's recorded ``entry_timestamp`` so the engine can
+        exclude exposure opened before a pause, even after that pause expires.
+        If risk state reports ``close_entry_provenance_incomplete``, replay the
+        complete confirmed history with entry times and the bootstrap marker.
         A proposed or rejected order must never become a confirmed close.
 
         Args:

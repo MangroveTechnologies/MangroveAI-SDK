@@ -21,7 +21,7 @@ def test_offline_default_response_matches_pinned_producer_schema():
     canonical = json.loads((ROOT / "contracts/mangroveai/execution-config.schema.json").read_text())
     assert FIXTURE["json_schema"] == canonical
     assert FIXTURE["defaults"]["circuit_breaker"] == canonical["properties"]["circuit_breaker"]["default"]
-    assert FIXTURE["defaults"]["circuit_breaker"]["consecutive_loss_limit"] == 2
+    assert FIXTURE["defaults"]["circuit_breaker"]["consecutive_loss_limit"] == 3
     assert BARS_FIXTURE["defaults"]["cooldown_model"] == "bars"
     assert BARS_FIXTURE["defaults"]["circuit_breaker"] == canonical["properties"]["circuit_breaker"]["default"]
     assert BARS_FIXTURE["json_schema"]["properties"]["circuit_breaker"]["default"] == (

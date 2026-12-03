@@ -2,7 +2,7 @@
   "contracts": [
     {
       "path": "openapi.json",
-      "sha256": "a1280cf93019f15164612b0cf0343d1c55361e8a6480ee700ac326e66bfaf62e"
+      "sha256": "8fdcf782b926e131bc2a756abca166cd007458969e12c869e8388fe60e9c6e49"
     },
     {
       "path": "oracle-proxy-openapi.json",
@@ -10,11 +10,11 @@
     },
     {
       "path": "execution-config.schema.json",
-      "sha256": "72887f042b879044747c7a6a9dbe38c5a42062b63da8c0d66a1b1fb572a54104"
+      "sha256": "bbde34ec0c76e294b010f540d52635f668d25fd1ed2f8a8eae6e585db23b9a60"
     }
   ],
   "generation": "Real application factory and canonical config metadata in ci; temporary HelpBot namespace registration only; TCP/DNS attempts refused and fail export; bundled LiteLLM cost metadata; startup provider warm-up/directory setup disabled; overrides restored; no business handlers",
-  "source_commit": "64b6ade32bdab339be7e141d335e0e18713f4122",
+  "source_commit": "4fb18f5499782e84b9291989ab731eff005d96ed",
   "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "source_dirty": false,
   "source_files": [
@@ -36,7 +36,7 @@
     },
     {
       "path": "src/MangroveAI/config/configuration-keys.json",
-      "sha256": "4f21ca65560999cb8ee5c25b2b06b79b7c453978fbb77215f2844f80c79eed1a"
+      "sha256": "338732f8f387e52131399a07892656de6afcfb00a9f5b36665e1160e4555baab"
     },
     {
       "path": "src/MangroveAI/config/tool-prices.json",
@@ -68,7 +68,7 @@
     },
     {
       "path": "src/MangroveAI/domains/config/services.py",
-      "sha256": "003b365db0381eaa1f9f5076dabc819ca904d3e95de23a5d1cb1b797bfd4dee6"
+      "sha256": "b712084fad275547d99a4955c003679c5dd92b0ff45c7bd707e72fbed7995cb1"
     },
     {
       "path": "src/MangroveAI/domains/config/execution_schema.py",
@@ -84,15 +84,15 @@
     },
     {
       "path": "src/MangroveAI/domains/config/trading_defaults.json",
-      "sha256": "dfba401c322a4180b037d96c3d9c3aa5e4766f18314245a6ef8aeac3293830c7"
+      "sha256": "79122ba8466bcb074cdd6272f11d425101cb6f74596de3cc244b9194e67ee6ca"
     },
     {
       "path": "src/MangroveAI/domains/managers/risk_manager.py",
-      "sha256": "c01d5eeba4e9e0bab8ffd97999ee992cd0e16943e556addd3955ebbf475cc29b"
+      "sha256": "5c57e4074041771449c45c808acd7c43ee7f03effcba5eff7a51096c5fdd4b02"
     },
     {
       "path": "src/MangroveAI/domains/managers/account_manager.py",
-      "sha256": "1cf0527f4df6ef97413dc11ccf6f1a8421cf3f0babd678455b0cc16274b3df09"
+      "sha256": "4743e0ebc17d621fbca2d6a66ae409acab9730500feed9c9cd9aba2745e273a8"
     },
     {
       "path": "src/MangroveAI/domains/managers/routes.py",
@@ -108,19 +108,19 @@
     },
     {
       "path": "src/MangroveAI/domains/agent/tooling/schema.py",
-      "sha256": "70d307a44aada7e3141556717b5989b99443f1f4ab62a8c396a478c244ddb718"
+      "sha256": "1f1708d9b42894bac7f9b69e5a6775600502605db1a012412e2032dbaca0b5f1"
     },
     {
       "path": "src/MangroveAI/domains/agent/michael/tools/strategies.py",
-      "sha256": "894c2d5e77d6f695c910e4255a1873aa94358afc7b934c1b31f6576aa9e6a7b6"
+      "sha256": "0474c35f77d8941c3c4fcddee9f0b9ab018c253f5be65d90c920e1a269614dd7"
     },
     {
       "path": "src/MangroveAI/domains/agent/michael/tools/backtests.py",
-      "sha256": "c4242c82e95c7d6910ec6234c8e05d6d4390f2f89523e0f914d3ae8ffc553149"
+      "sha256": "bd8785d78990b87337b8ce570cde8a02cc7565368385dbff2ddf64cf7a2a3e6b"
     },
     {
       "path": "src/MangroveAI/domains/market_data/routes.py",
-      "sha256": "8d36fafe7c8ca19fa6d4bc78a55970dd05f337304c17eacffede0819cc3ab867"
+      "sha256": "41b9f33f493ea41e8615904f9784c2040a4bbc3e3e147f31e3c2864d7801667b"
     },
     {
       "path": "src/MangroveAI/domains/market_data/operations/microstructure.py",
@@ -148,7 +148,7 @@
     },
     {
       "path": "src/MangroveAI/domains/auth/routes.py",
-      "sha256": "9acb50f6257bca178573933ef05410eadfd844137ed862363604f4d16f141ba9"
+      "sha256": "faa7bfbb0d07249dc29bc26bad35e3dead53437aacab6d43bf00855774b676ca"
     },
     {
       "path": "src/MangroveAI/domains/backtesting/oracle_proxy.py",
@@ -156,7 +156,7 @@
     },
     {
       "path": "src/MangroveAI/domains/backtesting/routes.py",
-      "sha256": "67ce14e89e95ed8fb93d7c6ac60d2e4acdb8a3ba14330941a09dd993fb375738"
+      "sha256": "abdbfc5e385b559836d37fc5195af5d05bede6a0845e61dda016f0ae5ba81fa3"
     },
     {
       "path": "src/MangroveAI/domains/strategies/workflow_routes.py",
@@ -164,11 +164,11 @@
     },
     {
       "path": "src/MangroveAI/domains/strategies/routes.py",
-      "sha256": "e5ba9e3bff05b4b0498737c2ae697b12ba0e009d07dbe8dac7d512ac33f3293c"
+      "sha256": "3d7ac9edb2be3391d46a8dac71542f1500d6f1754dea6e2ae78b584f854c88b2"
     },
     {
       "path": "src/MangroveAI/domains/strategies/local_deployment.py",
-      "sha256": "2257eb6dd4545c9e5fd5d9c896798a58180dbc50ff2399554264e4dd2a1d2f50"
+      "sha256": "4f00cc6cadaf1f1c69bb3adbfeeadedf993a703354ebe12f7b10f5b5a74c4fc3"
     },
     {
       "path": "src/MangroveAI/schemas/oracle-upstream.openapi.json",

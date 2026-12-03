@@ -2600,7 +2600,7 @@
             "x-mangrove-authoring-schema": {
               "additionalProperties": false,
               "default": {
-                "consecutive_loss_limit": 2,
+                "consecutive_loss_limit": 3,
                 "drawdown_pause_bars": 72,
                 "loss_amount_pct": 0.06,
                 "max_consecutive_pauses": 3,
@@ -2613,7 +2613,7 @@
               "description": "Parameters for cooldown_model 'trades': pause on consecutive net losses or accumulated loss amount, pause on marked drawdown from the peak (including unrealized changes), resume new alpha positions at a reduced size, and stop after consecutive pauses. Canon defaults are 36 primary bars for a loss pause, 72 for a drawdown pause, and three strikes for a permanent halt. Pause counts are clamped to 24 hours through 14 days by default. max_drawdown_halt_limit separately stops entries on realized loss of cumulative gross deposits. Existing exits remain active during holds.",
               "properties": {
                 "consecutive_loss_limit": {
-                  "default": 2,
+                  "default": 3,
                   "description": "Consecutive losing closes on an asset that start a pause. A winning close resets the count.",
                   "maximum": 100,
                   "minimum": 1,
@@ -3075,7 +3075,7 @@
                 "string",
                 "null"
               ],
-              "x-mangrove-effect": "The net policy requires a known execution cost quote. A config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate; this is an estimate, not a guarantee of live fill profitability.",
+              "x-mangrove-effect": "The net policy requires a known execution cost quote. A v2 backtest whose config states no taker_fee_rate, slippage_pct or execution_costs is costed with canon's backtest_execution_costs: the venue fee schedule for its tape's asset class and volume-based slippage. Any other config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate. Both are estimates, not a guarantee of live fill profitability.",
               "x-mangrove-status": "guardrail"
             }
           },
@@ -3128,9 +3128,9 @@
             }
           },
           "taker_fee_rate": {
-            "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+            "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
             "x-mangrove-authoring-schema": {
-              "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+              "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
               "exclusiveMaximum": 0.1,
               "minimum": 0.0,
               "type": [
@@ -3297,7 +3297,7 @@
             "circuit_breaker": {
               "additionalProperties": false,
               "default": {
-                "consecutive_loss_limit": 2,
+                "consecutive_loss_limit": 3,
                 "drawdown_pause_bars": 72,
                 "loss_amount_pct": 0.06,
                 "max_consecutive_pauses": 3,
@@ -3310,7 +3310,7 @@
               "description": "Parameters for cooldown_model 'trades': pause on consecutive net losses or accumulated loss amount, pause on marked drawdown from the peak (including unrealized changes), resume new alpha positions at a reduced size, and stop after consecutive pauses. Canon defaults are 36 primary bars for a loss pause, 72 for a drawdown pause, and three strikes for a permanent halt. Pause counts are clamped to 24 hours through 14 days by default. max_drawdown_halt_limit separately stops entries on realized loss of cumulative gross deposits. Existing exits remain active during holds.",
               "properties": {
                 "consecutive_loss_limit": {
-                  "default": 2,
+                  "default": 3,
                   "description": "Consecutive losing closes on an asset that start a pause. A winning close resets the count.",
                   "maximum": 100,
                   "minimum": 1,
@@ -3700,7 +3700,7 @@
                 "string",
                 "null"
               ],
-              "x-mangrove-effect": "The net policy requires a known execution cost quote. A config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate; this is an estimate, not a guarantee of live fill profitability.",
+              "x-mangrove-effect": "The net policy requires a known execution cost quote. A v2 backtest whose config states no taker_fee_rate, slippage_pct or execution_costs is costed with canon's backtest_execution_costs: the venue fee schedule for its tape's asset class and volume-based slippage. Any other config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate. Both are estimates, not a guarantee of live fill profitability.",
               "x-mangrove-status": "guardrail"
             },
             "reward_factor": {
@@ -3743,7 +3743,7 @@
               "x-mangrove-status": "guardrail"
             },
             "taker_fee_rate": {
-              "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+              "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
               "exclusiveMaximum": 0.1,
               "minimum": 0.0,
               "type": [
@@ -8463,7 +8463,7 @@
             "x-mangrove-authoring-schema": {
               "additionalProperties": false,
               "default": {
-                "consecutive_loss_limit": 2,
+                "consecutive_loss_limit": 3,
                 "drawdown_pause_bars": 72,
                 "loss_amount_pct": 0.06,
                 "max_consecutive_pauses": 3,
@@ -8476,7 +8476,7 @@
               "description": "Parameters for cooldown_model 'trades': pause on consecutive net losses or accumulated loss amount, pause on marked drawdown from the peak (including unrealized changes), resume new alpha positions at a reduced size, and stop after consecutive pauses. Canon defaults are 36 primary bars for a loss pause, 72 for a drawdown pause, and three strikes for a permanent halt. Pause counts are clamped to 24 hours through 14 days by default. max_drawdown_halt_limit separately stops entries on realized loss of cumulative gross deposits. Existing exits remain active during holds.",
               "properties": {
                 "consecutive_loss_limit": {
-                  "default": 2,
+                  "default": 3,
                   "description": "Consecutive losing closes on an asset that start a pause. A winning close resets the count.",
                   "maximum": 100,
                   "minimum": 1,
@@ -8938,7 +8938,7 @@
                 "string",
                 "null"
               ],
-              "x-mangrove-effect": "The net policy requires a known execution cost quote. A config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate; this is an estimate, not a guarantee of live fill profitability.",
+              "x-mangrove-effect": "The net policy requires a known execution cost quote. A v2 backtest whose config states no taker_fee_rate, slippage_pct or execution_costs is costed with canon's backtest_execution_costs: the venue fee schedule for its tape's asset class and volume-based slippage. Any other config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate. Both are estimates, not a guarantee of live fill profitability.",
               "x-mangrove-status": "guardrail"
             }
           },
@@ -8991,9 +8991,9 @@
             }
           },
           "taker_fee_rate": {
-            "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+            "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
             "x-mangrove-authoring-schema": {
-              "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+              "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
               "exclusiveMaximum": 0.1,
               "minimum": 0.0,
               "type": [
@@ -9160,7 +9160,7 @@
             "circuit_breaker": {
               "additionalProperties": false,
               "default": {
-                "consecutive_loss_limit": 2,
+                "consecutive_loss_limit": 3,
                 "drawdown_pause_bars": 72,
                 "loss_amount_pct": 0.06,
                 "max_consecutive_pauses": 3,
@@ -9173,7 +9173,7 @@
               "description": "Parameters for cooldown_model 'trades': pause on consecutive net losses or accumulated loss amount, pause on marked drawdown from the peak (including unrealized changes), resume new alpha positions at a reduced size, and stop after consecutive pauses. Canon defaults are 36 primary bars for a loss pause, 72 for a drawdown pause, and three strikes for a permanent halt. Pause counts are clamped to 24 hours through 14 days by default. max_drawdown_halt_limit separately stops entries on realized loss of cumulative gross deposits. Existing exits remain active during holds.",
               "properties": {
                 "consecutive_loss_limit": {
-                  "default": 2,
+                  "default": 3,
                   "description": "Consecutive losing closes on an asset that start a pause. A winning close resets the count.",
                   "maximum": 100,
                   "minimum": 1,
@@ -9563,7 +9563,7 @@
                 "string",
                 "null"
               ],
-              "x-mangrove-effect": "The net policy requires a known execution cost quote. A config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate; this is an estimate, not a guarantee of live fill profitability.",
+              "x-mangrove-effect": "The net policy requires a known execution cost quote. A v2 backtest whose config states no taker_fee_rate, slippage_pct or execution_costs is costed with canon's backtest_execution_costs: the venue fee schedule for its tape's asset class and volume-based slippage. Any other config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate. Both are estimates, not a guarantee of live fill profitability.",
               "x-mangrove-status": "guardrail"
             },
             "reward_factor": {
@@ -9606,7 +9606,7 @@
               "x-mangrove-status": "guardrail"
             },
             "taker_fee_rate": {
-              "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+              "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
               "exclusiveMaximum": 0.1,
               "minimum": 0.0,
               "type": [
@@ -20377,7 +20377,7 @@
           },
           {}
         ],
-        "summary": "Update a draft strategy (name, asset, rules, execution_config)",
+        "summary": "Update draft content, or rename a strategy in any status",
         "tags": [
           "strategies"
         ],
@@ -22821,7 +22821,7 @@
                   "x-mangrove-authoring-schema": {
                     "additionalProperties": false,
                     "default": {
-                      "consecutive_loss_limit": 2,
+                      "consecutive_loss_limit": 3,
                       "drawdown_pause_bars": 72,
                       "loss_amount_pct": 0.06,
                       "max_consecutive_pauses": 3,
@@ -22834,7 +22834,7 @@
                     "description": "Parameters for cooldown_model 'trades': pause on consecutive net losses or accumulated loss amount, pause on marked drawdown from the peak (including unrealized changes), resume new alpha positions at a reduced size, and stop after consecutive pauses. Canon defaults are 36 primary bars for a loss pause, 72 for a drawdown pause, and three strikes for a permanent halt. Pause counts are clamped to 24 hours through 14 days by default. max_drawdown_halt_limit separately stops entries on realized loss of cumulative gross deposits. Existing exits remain active during holds.",
                     "properties": {
                       "consecutive_loss_limit": {
-                        "default": 2,
+                        "default": 3,
                         "description": "Consecutive losing closes on an asset that start a pause. A winning close resets the count.",
                         "maximum": 100,
                         "minimum": 1,
@@ -23296,7 +23296,7 @@
                       "string",
                       "null"
                     ],
-                    "x-mangrove-effect": "The net policy requires a known execution cost quote. A config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate; this is an estimate, not a guarantee of live fill profitability.",
+                    "x-mangrove-effect": "The net policy requires a known execution cost quote. A v2 backtest whose config states no taker_fee_rate, slippage_pct or execution_costs is costed with canon's backtest_execution_costs: the venue fee schedule for its tape's asset class and volume-based slippage. Any other config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate. Both are estimates, not a guarantee of live fill profitability.",
                     "x-mangrove-status": "guardrail"
                   }
                 },
@@ -23349,9 +23349,9 @@
                   }
                 },
                 "taker_fee_rate": {
-                  "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+                  "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
                   "x-mangrove-authoring-schema": {
-                    "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+                    "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
                     "exclusiveMaximum": 0.1,
                     "minimum": 0.0,
                     "type": [
@@ -23518,7 +23518,7 @@
                   "circuit_breaker": {
                     "additionalProperties": false,
                     "default": {
-                      "consecutive_loss_limit": 2,
+                      "consecutive_loss_limit": 3,
                       "drawdown_pause_bars": 72,
                       "loss_amount_pct": 0.06,
                       "max_consecutive_pauses": 3,
@@ -23531,7 +23531,7 @@
                     "description": "Parameters for cooldown_model 'trades': pause on consecutive net losses or accumulated loss amount, pause on marked drawdown from the peak (including unrealized changes), resume new alpha positions at a reduced size, and stop after consecutive pauses. Canon defaults are 36 primary bars for a loss pause, 72 for a drawdown pause, and three strikes for a permanent halt. Pause counts are clamped to 24 hours through 14 days by default. max_drawdown_halt_limit separately stops entries on realized loss of cumulative gross deposits. Existing exits remain active during holds.",
                     "properties": {
                       "consecutive_loss_limit": {
-                        "default": 2,
+                        "default": 3,
                         "description": "Consecutive losing closes on an asset that start a pause. A winning close resets the count.",
                         "maximum": 100,
                         "minimum": 1,
@@ -23921,7 +23921,7 @@
                       "string",
                       "null"
                     ],
-                    "x-mangrove-effect": "The net policy requires a known execution cost quote. A config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate; this is an estimate, not a guarantee of live fill profitability.",
+                    "x-mangrove-effect": "The net policy requires a known execution cost quote. A v2 backtest whose config states no taker_fee_rate, slippage_pct or execution_costs is costed with canon's backtest_execution_costs: the venue fee schedule for its tape's asset class and volume-based slippage. Any other config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate. Both are estimates, not a guarantee of live fill profitability.",
                     "x-mangrove-status": "guardrail"
                   },
                   "reward_factor": {
@@ -23964,7 +23964,7 @@
                     "x-mangrove-status": "guardrail"
                   },
                   "taker_fee_rate": {
-                    "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+                    "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
                     "exclusiveMaximum": 0.1,
                     "minimum": 0.0,
                     "type": [
@@ -24740,6 +24740,10 @@
         "x-mangrove-request-schema": {
           "additionalProperties": false,
           "properties": {
+            "additional_response": {
+              "description": "Answer to a separately requested question, at most 8000 characters. Never rename status, unsolicited analysis, or an offer. Omit when the person asked only for a rename.",
+              "type": "string"
+            },
             "constraints": {
               "additionalProperties": true,
               "description": "Supported execution overrides requested by the person or justified by the composition workflow after reading the execution-config contract. Preserve explicit user choices and explain agent-selected adjustments. Each supplied value is kept exactly as given rather than nudged.",
@@ -24827,7 +24831,7 @@
                   "x-mangrove-authoring-schema": {
                     "additionalProperties": false,
                     "default": {
-                      "consecutive_loss_limit": 2,
+                      "consecutive_loss_limit": 3,
                       "drawdown_pause_bars": 72,
                       "loss_amount_pct": 0.06,
                       "max_consecutive_pauses": 3,
@@ -24840,7 +24844,7 @@
                     "description": "Parameters for cooldown_model 'trades': pause on consecutive net losses or accumulated loss amount, pause on marked drawdown from the peak (including unrealized changes), resume new alpha positions at a reduced size, and stop after consecutive pauses. Canon defaults are 36 primary bars for a loss pause, 72 for a drawdown pause, and three strikes for a permanent halt. Pause counts are clamped to 24 hours through 14 days by default. max_drawdown_halt_limit separately stops entries on realized loss of cumulative gross deposits. Existing exits remain active during holds.",
                     "properties": {
                       "consecutive_loss_limit": {
-                        "default": 2,
+                        "default": 3,
                         "description": "Consecutive losing closes on an asset that start a pause. A winning close resets the count.",
                         "maximum": 100,
                         "minimum": 1,
@@ -25302,7 +25306,7 @@
                       "string",
                       "null"
                     ],
-                    "x-mangrove-effect": "The net policy requires a known execution cost quote. A config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate; this is an estimate, not a guarantee of live fill profitability.",
+                    "x-mangrove-effect": "The net policy requires a known execution cost quote. A v2 backtest whose config states no taker_fee_rate, slippage_pct or execution_costs is costed with canon's backtest_execution_costs: the venue fee schedule for its tape's asset class and volume-based slippage. Any other config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate. Both are estimates, not a guarantee of live fill profitability.",
                     "x-mangrove-status": "guardrail"
                   }
                 },
@@ -25355,9 +25359,9 @@
                   }
                 },
                 "taker_fee_rate": {
-                  "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+                  "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
                   "x-mangrove-authoring-schema": {
-                    "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+                    "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
                     "exclusiveMaximum": 0.1,
                     "minimum": 0.0,
                     "type": [
@@ -25524,7 +25528,7 @@
                   "circuit_breaker": {
                     "additionalProperties": false,
                     "default": {
-                      "consecutive_loss_limit": 2,
+                      "consecutive_loss_limit": 3,
                       "drawdown_pause_bars": 72,
                       "loss_amount_pct": 0.06,
                       "max_consecutive_pauses": 3,
@@ -25537,7 +25541,7 @@
                     "description": "Parameters for cooldown_model 'trades': pause on consecutive net losses or accumulated loss amount, pause on marked drawdown from the peak (including unrealized changes), resume new alpha positions at a reduced size, and stop after consecutive pauses. Canon defaults are 36 primary bars for a loss pause, 72 for a drawdown pause, and three strikes for a permanent halt. Pause counts are clamped to 24 hours through 14 days by default. max_drawdown_halt_limit separately stops entries on realized loss of cumulative gross deposits. Existing exits remain active during holds.",
                     "properties": {
                       "consecutive_loss_limit": {
-                        "default": 2,
+                        "default": 3,
                         "description": "Consecutive losing closes on an asset that start a pause. A winning close resets the count.",
                         "maximum": 100,
                         "minimum": 1,
@@ -25927,7 +25931,7 @@
                       "string",
                       "null"
                     ],
-                    "x-mangrove-effect": "The net policy requires a known execution cost quote. A config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate; this is an estimate, not a guarantee of live fill profitability.",
+                    "x-mangrove-effect": "The net policy requires a known execution cost quote. A v2 backtest whose config states no taker_fee_rate, slippage_pct or execution_costs is costed with canon's backtest_execution_costs: the venue fee schedule for its tape's asset class and volume-based slippage. Any other config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate. Both are estimates, not a guarantee of live fill profitability.",
                     "x-mangrove-status": "guardrail"
                   },
                   "reward_factor": {
@@ -25970,7 +25974,7 @@
                     "x-mangrove-status": "guardrail"
                   },
                   "taker_fee_rate": {
-                    "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed at canon's net_execution_defaults.taker_fee_rate.",
+                    "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
                     "exclusiveMaximum": 0.1,
                     "minimum": 0.0,
                     "type": [

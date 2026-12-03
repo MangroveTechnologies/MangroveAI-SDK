@@ -23,7 +23,7 @@
     "max_hold_time_hours": null,
     "cooldown_model": "trades",
     "circuit_breaker": {
-        "consecutive_loss_limit": 2,
+        "consecutive_loss_limit": 3,
         "loss_amount_pct": 0.06,
         "pause_bars": 36,
         "drawdown_pause_bars": 72,

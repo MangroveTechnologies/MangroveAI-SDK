@@ -5,13 +5,13 @@ and TypeScript clients. `provenance.json` records the backend source commit,
 source hashes and exported-document hashes. No real user, API key, session token
 or account record belongs here.
 
-The current inputs are an offline export of clean combined engine source
-`4fb18f5499782e84b9291989ab731eff005d96ed`, comprising MangroveAI PRs
-1682, 1683, 1684, 1686, and 1687. The default and bars response fixtures come
-from that same source. These are dependent source candidates; merge the engine
-PRs before this refresh. No package or service has been promoted by this change.
-The REST export also includes the already-merged optional `additional_response`
-field on strategy updates. The Oracle proxy contract is unchanged.
+The current inputs are an offline export of clean MangroveAI release tag
+`v7.13.0` (commit `75d0f1094d7ef23cd147e9968aad7dc38f9596a0`). It contains
+merged engine PRs 1682, 1683, 1684, 1686, and 1687. The default and bars
+response fixtures match the same source's producer service. The REST export
+includes the optional `additional_response` field on strategy updates. The
+Oracle proxy contract is unchanged. Publish no SDK version with these inputs
+until MangroveAI 7.13.0 is deployed.
 
 The Bitcoin market-data refresh is exported from clean API source
 `1812a42cbb6d0754c55c93af99ae81c03e9e33fc`. It adds four public GET operations:

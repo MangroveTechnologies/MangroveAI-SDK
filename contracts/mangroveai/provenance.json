@@ -14,7 +14,7 @@
     }
   ],
   "generation": "Real application factory and canonical config metadata in ci; temporary HelpBot namespace registration only; TCP/DNS attempts refused and fail export; bundled LiteLLM cost metadata; startup provider warm-up/directory setup disabled; overrides restored; no business handlers",
-  "source_commit": "4fb18f5499782e84b9291989ab731eff005d96ed",
+  "source_commit": "c3b95cab6220b0fd9a530f76ed76e5bbc10f81ef",
   "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "source_dirty": false,
   "source_files": [
@@ -88,7 +88,7 @@
     },
     {
       "path": "src/MangroveAI/domains/managers/risk_manager.py",
-      "sha256": "5c57e4074041771449c45c808acd7c43ee7f03effcba5eff7a51096c5fdd4b02"
+      "sha256": "b83234daf99c59e467e9d170ae8af02f59422fd61230b830be41d46e10508e6a"
     },
     {
       "path": "src/MangroveAI/domains/managers/account_manager.py",

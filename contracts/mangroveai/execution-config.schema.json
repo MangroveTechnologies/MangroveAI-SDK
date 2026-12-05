@@ -473,7 +473,7 @@
         "string",
         "null"
       ],
-      "x-mangrove-effect": "The net policy requires a known execution cost quote. A v2 backtest whose config states no taker_fee_rate, slippage_pct or execution_costs is costed with canon's backtest_execution_costs: the venue fee schedule for its tape's asset class and volume-based slippage. Any other config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate. Both are estimates, not a guarantee of live fill profitability.",
+      "x-mangrove-effect": "The net policy requires a known execution cost quote. A v2 backtest or paper evaluation whose config states no taker_fee_rate, slippage_pct or execution_costs is costed with canon's backtest_execution_costs: the venue fee schedule for its market's asset class and volume-based slippage. Any other config that states no taker_fee_rate is resolved with canon's net_execution_defaults.taker_fee_rate. Both are estimates, not a guarantee of live fill profitability.",
       "x-mangrove-status": "guardrail"
     },
     "reward_factor": {
@@ -516,7 +516,7 @@
       "x-mangrove-status": "guardrail"
     },
     "taker_fee_rate": {
-      "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
+      "description": "Venue fee per fill as a fraction of notional, charged in cash (0.004 = 0.4%). Required for v3. Under v1/v2 with reward_basis net_execution_costs a config that states none is costed by the venue fee schedule in a v2 backtest or paper evaluation (backtest_execution_costs) and otherwise at canon's net_execution_defaults.taker_fee_rate.",
       "exclusiveMaximum": 0.1,
       "minimum": 0.0,
       "type": [

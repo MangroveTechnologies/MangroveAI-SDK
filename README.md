@@ -332,6 +332,21 @@ inside each strategy config. Check each result's `success` independently.
 ledger; it does not confirm execution at an external venue. `persist=True`
 without a strategy ID does not confirm fills.
 
+### Quote a simulated fill
+
+`client.execution.paper_cost_quote(PaperCostQuoteRequest(...))` requests current
+paper fees and slippage for an entry, protective exit or manual exit. Send the
+fresh reference price, quantity, buy/sell side and the strategy's market and
+execution venue. `strategy.prior_30d_quote_volume` carries complete executed
+pre-fill volume independently of the close-delivery cursor. Return booked
+`entry_cash_flow` on open positions so the engine does not reprice entry costs.
+
+The response contains a timestamp and either `execution_cost_quote` or an explicit
+reason. A reason is not a zero-cost quote. Slippage already includes any floor
+increase; fees apply to the slipped fill notional. The SDK transports this policy
+from the engine and does not calculate its own venue schedule. This method requires
+the matching paper-cost backend and a new SDK release; source is not publication.
+
 ### Quote a protected spot exit
 
 Send an `ExitQuoteRequest` to `client.execution.exit_quote()` with confirmed

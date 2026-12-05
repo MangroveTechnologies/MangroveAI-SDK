@@ -783,3 +783,42 @@ def test_confirmed_history_and_proposals_remain_separate(bulk: bool) -> None:
     assert result.proposed_positions == response["proposed_positions"]
     assert result.execution_state["risk_state"]["recent_close_ids"] == ["confirmed-1"]
     assert result.model_dump(exclude_none=True) == response
+
+
+def test_fresh_paper_cost_quote_transports_exact_strategy_and_preserves_no_quote_reason():
+    from mangrove_ai.models.execution import PaperCostQuoteRequest
+    mock = MockTransport()
+    quote = dict(fee_bps=2, slippage_bps=3.0006001200240048, floor_topup_bps=.0006001200240048,
+                 fee_model="flat", slippage_model="none", basis="reference_notional")
+    mock.add_response("POST", "/execution/paper-cost-quote", json={
+        "success": True, "quoted_at": "2026-12-05T20:00:00+00:00", "execution_cost_quote": quote})
+    client = _make_client(mock)
+    request = PaperCostQuoteRequest(strategy={"asset": "BTC", "execution_venue": "binance",
+        "prior_30d_quote_volume": 0}, side="sell", reference_price=100, quantity=2)
+    result = client.execution.paper_cost_quote(request)
+    assert mock.requests[0].json == request.model_dump(exclude_none=True)
+    assert result.execution_cost_quote.model_dump() == quote
+    assert result.execution_cost_quote_reason is None
+    mock = MockTransport()
+    client = _make_client(mock)
+    mock.add_response("POST", "/execution/paper-cost-quote", json={
+        "success": True, "quoted_at": "2026-12-05T20:00:01+00:00", "execution_cost_quote_reason": "unsupported"})
+    result = client.execution.paper_cost_quote(request.model_dump(exclude_none=True))
+    assert result.execution_cost_quote is None
+    assert result.execution_cost_quote_reason == "unsupported"
+
+
+def test_paper_network_fee_is_transported_separately_in_actual_settlement_currency():
+    from mangrove_ai.models.execution import PaperCostQuoteRequest, PaperNetworkFee
+
+    gas = PaperNetworkFee(amount=0.25, currency="USDC", source="1inch_rpc", quoted_at="2026-12-05T20:00:00Z")
+    mock = MockTransport()
+    mock.add_response("POST", "/execution/paper-cost-quote", json={
+        "success": True, "quoted_at": "2026-12-05T20:00:00Z", "network_fee": gas.model_dump(),
+        "execution_cost_quote_reason": "unavailable"})
+    request = PaperCostQuoteRequest(strategy={"asset": "BTC", "quote_token": "USD"},
+        side="buy", reference_price=100, quantity=1, settlement_currency="USDC", network_fee=gas)
+    result = _make_client(mock).execution.paper_cost_quote(request)
+    assert mock.requests[0].json == request.model_dump(exclude_none=True)
+    assert result.network_fee == gas
+    assert result.execution_cost_quote is None

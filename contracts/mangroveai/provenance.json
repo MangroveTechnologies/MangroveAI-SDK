@@ -14,7 +14,7 @@
     }
   ],
   "generation": "Real application factory and canonical config metadata in ci; temporary HelpBot namespace registration only; TCP/DNS attempts refused and fail export; bundled LiteLLM cost metadata; startup provider warm-up/directory setup disabled; overrides restored; no business handlers",
-  "source_commit": "0061d1e5ae6d3ca181708b89619067ecb3ebaac1",
+  "source_commit": "2a118c0d095362b76b1dfaa406bedeb03234ceae",
   "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "source_dirty": false,
   "source_files": [
@@ -92,7 +92,7 @@
     },
     {
       "path": "src/MangroveAI/domains/managers/account_manager.py",
-      "sha256": "c0501be4ca94f5764a32318271bc21945c5dde660805cc26cdbdaf69561dd3e1"
+      "sha256": "d4e238da15b0f7ae0644d17113a3590cfb71a23e0904ff112ac553d1746bc073"
     },
     {
       "path": "src/MangroveAI/domains/managers/routes.py",
@@ -104,7 +104,7 @@
     },
     {
       "path": "src/MangroveAI/domains/managers/operations/paper_cost_quote.py",
-      "sha256": "d23f93a3c5ab424ab3ddb4c857ebba6fce26654218c8d12d56d1f1138c9036ce"
+      "sha256": "b8fa4eac89b8e01aab7a3600f299dfe5a4cb4235d12253025f00806c2cb28af4"
     },
     {
       "path": "src/MangroveAI/domains/managers/execution_costs.py",

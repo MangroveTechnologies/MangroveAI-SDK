@@ -10,6 +10,8 @@ from ..models.execution import (
     EvaluateResult,
     ExitQuoteRequest,
     ExitQuoteResponse,
+    PaperCostQuoteRequest,
+    PaperCostQuoteResponse,
     ExternalExecutionRequest,
     PortfolioResponse,
     Position,
@@ -141,6 +143,17 @@ class ExecutionService(BaseService):
         if isinstance(data, list):
             return [Trade.model_validate(t) for t in data]
         return [Trade.model_validate(t) for t in data.get("trades", data)]
+
+    def paper_cost_quote(self, request: PaperCostQuoteRequest | dict[str, Any]) -> PaperCostQuoteResponse:
+        """Get fresh paper fill economics for an entry, protective exit or manual exit.
+
+        The engine owns venue schedules, rolling tiers, slippage and the cash floor.
+        A response reason is not a zero-cost quote. This method does not execute.
+        """
+        return self._request_model(
+            "POST", "/execution/paper-cost-quote", PaperCostQuoteResponse,
+            json=request if isinstance(request, dict) else request.model_dump(exclude_none=True),
+        )
 
     def exit_quote(self, request: ExitQuoteRequest) -> ExitQuoteResponse:
         """Ask Mangrove for a strictly profitable modeled long-spot sell limit.

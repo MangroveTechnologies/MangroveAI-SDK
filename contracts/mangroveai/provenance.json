@@ -2,7 +2,7 @@
   "contracts": [
     {
       "path": "openapi.json",
-      "sha256": "8fdcf782b926e131bc2a756abca166cd007458969e12c869e8388fe60e9c6e49"
+      "sha256": "d60285b1d50f6ba2ddd21bad36251b7d63201bec8c2de9e8ed1ab6638bd3fa40"
     },
     {
       "path": "oracle-proxy-openapi.json",
@@ -10,17 +10,17 @@
     },
     {
       "path": "execution-config.schema.json",
-      "sha256": "bbde34ec0c76e294b010f540d52635f668d25fd1ed2f8a8eae6e585db23b9a60"
+      "sha256": "be82019eca6a85acaa012b2438062b6bbe724e3c446027089ac95a82fad50ff3"
     }
   ],
   "generation": "Real application factory and canonical config metadata in ci; temporary HelpBot namespace registration only; TCP/DNS attempts refused and fail export; bundled LiteLLM cost metadata; startup provider warm-up/directory setup disabled; overrides restored; no business handlers",
-  "source_commit": "75d0f1094d7ef23cd147e9968aad7dc38f9596a0",
+  "source_commit": "0061d1e5ae6d3ca181708b89619067ecb3ebaac1",
   "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "source_dirty": false,
   "source_files": [
     {
       "path": "scripts/export_developer_contracts.py",
-      "sha256": "91f8bc2a3f427e825a7fbd4373a43bd20acaaf487909d6f1bc8f5a68aba0dc9e"
+      "sha256": "884ee49a80577d5cecdadcb1ad5c4b29cda96df4e9df7dca665ebf037d1cd268"
     },
     {
       "path": "src/MangroveAI/__init__.py",
@@ -68,7 +68,7 @@
     },
     {
       "path": "src/MangroveAI/domains/config/services.py",
-      "sha256": "b712084fad275547d99a4955c003679c5dd92b0ff45c7bd707e72fbed7995cb1"
+      "sha256": "6e6e52d35c4659866746148d48cb58ea8f4e8480b9ee2ec9ea9a3f7a5a21814e"
     },
     {
       "path": "src/MangroveAI/domains/config/execution_schema.py",
@@ -92,15 +92,19 @@
     },
     {
       "path": "src/MangroveAI/domains/managers/account_manager.py",
-      "sha256": "4743e0ebc17d621fbca2d6a66ae409acab9730500feed9c9cd9aba2745e273a8"
+      "sha256": "c0501be4ca94f5764a32318271bc21945c5dde660805cc26cdbdaf69561dd3e1"
     },
     {
       "path": "src/MangroveAI/domains/managers/routes.py",
-      "sha256": "09a7e7d7f44da3f8111bfda8af0f743f76624d22af05664a6c9f4efe3494d3f8"
+      "sha256": "6b219ec313c6c57554a1aa0f0bfd1b06af0b9342341184a86eedd231b9828034"
     },
     {
       "path": "src/MangroveAI/domains/managers/operations/exit_quote.py",
       "sha256": "35865edf8f297e8212a4f610ae5e189c46391a066db47dbd12ea02a15371380d"
+    },
+    {
+      "path": "src/MangroveAI/domains/managers/operations/paper_cost_quote.py",
+      "sha256": "d23f93a3c5ab424ab3ddb4c857ebba6fce26654218c8d12d56d1f1138c9036ce"
     },
     {
       "path": "src/MangroveAI/domains/managers/execution_costs.py",
@@ -128,7 +132,7 @@
     },
     {
       "path": "src/MangroveAI/domains/agent/michael/tools/__init__.py",
-      "sha256": "531da857f380cb0f1ab0124a8a9b3a74969b021d09db154963902b7d592381a5"
+      "sha256": "5db3b6546b1126127b6d68416ab53b341675d975391405ae22180b47f96f8356"
     },
     {
       "path": "src/MangroveAI/mcp/billable_taxonomy.py",
@@ -156,7 +160,7 @@
     },
     {
       "path": "src/MangroveAI/domains/backtesting/routes.py",
-      "sha256": "abdbfc5e385b559836d37fc5195af5d05bede6a0845e61dda016f0ae5ba81fa3"
+      "sha256": "c82966caabfe406bdf021394423308c61d2d84b3f96a4d37933945dd5bb1336b"
     },
     {
       "path": "src/MangroveAI/domains/strategies/workflow_routes.py",

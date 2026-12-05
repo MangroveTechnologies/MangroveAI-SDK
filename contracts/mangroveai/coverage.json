@@ -8,11 +8,11 @@
   "contracts": [
     {
       "path": "execution-config.schema.json",
-      "sha256": "bbde34ec0c76e294b010f540d52635f668d25fd1ed2f8a8eae6e585db23b9a60"
+      "sha256": "be82019eca6a85acaa012b2438062b6bbe724e3c446027089ac95a82fad50ff3"
     },
     {
       "path": "openapi.json",
-      "sha256": "8fdcf782b926e131bc2a756abca166cd007458969e12c869e8388fe60e9c6e49"
+      "sha256": "d60285b1d50f6ba2ddd21bad36251b7d63201bec8c2de9e8ed1ab6638bd3fa40"
     },
     {
       "path": "oracle-proxy-openapi.json",
@@ -944,6 +944,19 @@
       "operation": "POST /api/v1/execution/exit-quote",
       "python_direct_bindings": [
         "ExecutionService.exit_quote"
+      ],
+      "request": "declared",
+      "response": "declared",
+      "runtime_payload_verified": false,
+      "schema_status": "registered-restx-declaration",
+      "typescript": "request(operation, options)",
+      "typescript_transport": "json-or-no-content"
+    },
+    {
+      "contract": "openapi.json",
+      "operation": "POST /api/v1/execution/paper-cost-quote",
+      "python_direct_bindings": [
+        "ExecutionService.paper_cost_quote"
       ],
       "request": "declared",
       "response": "declared",

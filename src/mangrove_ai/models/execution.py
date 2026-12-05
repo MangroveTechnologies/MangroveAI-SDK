@@ -205,6 +205,46 @@ class CreateAccountRequest(MangroveModel):
     risk_params: dict[str, Any] | None = None
 
 
+class ExecutionCostQuote(MangroveModel):
+    """Fee on final fill notional; adverse slippage on the fresh reference price.
+
+    Slippage includes floor_topup_bps. The top-up is informational, never added twice.
+    The combined minimum is measured as realized cash cost over reference notional.
+    """
+
+    fee_bps: float
+    slippage_bps: float
+    floor_topup_bps: float
+    fee_model: str
+    slippage_model: str
+    basis: Literal["reference_notional"]
+
+
+class PaperCostQuoteRequest(MangroveModel):
+    """One caller-owned paper fill; no signal evaluation or persisted mutation.
+
+    strategy names asset, quote_token, market_data_venue, execution_venue and
+    execution_config. Optional strategy.prior_30d_quote_volume is the complete
+    executed pre-fill quote notional, independent of risk-close delivery cursors.
+    """
+
+    strategy: dict[str, Any]
+    side: Literal["buy", "sell"]
+    reference_price: float
+    quantity: float
+    open_positions: list[dict[str, Any]] | None = None
+    closed_positions: list[dict[str, Any]] | None = None
+
+
+class PaperCostQuoteResponse(MangroveModel):
+    """A fresh engine quote or an explicit inability to price the fill."""
+
+    success: bool
+    quoted_at: str
+    execution_cost_quote: ExecutionCostQuote | None = None
+    execution_cost_quote_reason: str | None = None
+
+
 class ExitQuoteRequest(MangroveModel):
     """Exact decimal inputs for a modeled long-spot sale.
 

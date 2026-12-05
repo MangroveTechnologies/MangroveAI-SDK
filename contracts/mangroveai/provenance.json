@@ -14,7 +14,7 @@
     }
   ],
   "generation": "Real application factory and canonical config metadata in ci; temporary HelpBot namespace registration only; TCP/DNS attempts refused and fail export; bundled LiteLLM cost metadata; startup provider warm-up/directory setup disabled; overrides restored; no business handlers",
-  "source_commit": "2a118c0d095362b76b1dfaa406bedeb03234ceae",
+  "source_commit": "4909fd8954ff6e27da7556ebe375bca539b62a5a",
   "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "source_dirty": false,
   "source_files": [
@@ -92,7 +92,7 @@
     },
     {
       "path": "src/MangroveAI/domains/managers/account_manager.py",
-      "sha256": "d4e238da15b0f7ae0644d17113a3590cfb71a23e0904ff112ac553d1746bc073"
+      "sha256": "f26f884d89d3ff5ae6086fa2a382f1255a67297e140aede20cf28b3208110ff8"
     },
     {
       "path": "src/MangroveAI/domains/managers/routes.py",
@@ -136,7 +136,7 @@
     },
     {
       "path": "src/MangroveAI/mcp/billable_taxonomy.py",
-      "sha256": "ae938043721cbadf2e755362d3f76a549fea389f1231907e603b900357250322"
+      "sha256": "8a8e9a0b7097f2f7ee6f462578c984ddb0209a63439bf1f93a90ddbbd0283f90"
     },
     {
       "path": "src/MangroveAI/mcp/tool_scopes.py",

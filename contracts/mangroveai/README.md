@@ -6,7 +6,7 @@ source hashes and exported-document hashes. No real user, API key, session token
 or account record belongs here.
 
 The current inputs are an offline export of clean MangroveAI paper-cost candidate
-`2a118c0d095362b76b1dfaa406bedeb03234ceae`, reviewed in
+`4909fd8954ff6e27da7556ebe375bca539b62a5a`, reviewed in
 https://github.com/MangroveTechnologies/MangroveAI/pull/1693.
 They add fresh paper fill quotes, exact cash-floor semantics and explicit execution
 venue propagation. This is candidate provenance, not a deployed API or SDK release.

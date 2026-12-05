@@ -5516,6 +5516,14 @@
             },
             "type": "array"
           },
+          "network_fee": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/api1.PaperNetworkFee"
+              }
+            ],
+            "description": "Caller-valued gas; requires explicit onchain execution venue and enabled network fees"
+          },
           "open_positions": {
             "description": "Caller-owned positions for fee-volume history",
             "items": {
@@ -5531,6 +5539,10 @@
           "reference_price": {
             "description": "Fresh positive price before slippage and fees",
             "type": "number"
+          },
+          "settlement_currency": {
+            "description": "Actual cash currency, independent of tape quote token",
+            "type": "string"
           },
           "side": {
             "enum": [
@@ -5565,8 +5577,28 @@
           "execution_cost_quote_reason": {
             "type": "string"
           },
+          "network_fee": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/api1.PaperNetworkFee"
+              }
+            ],
+            "description": "Book this separate caller estimate once, never inside fee/slippage"
+          },
+          "network_fee_reason": {
+            "type": "string"
+          },
           "quoted_at": {
             "description": "UTC server decision time",
+            "type": "string"
+          },
+          "reward_basis": {
+            "description": "Effective resolved reward policy",
+            "enum": [
+              "gross_price_distance",
+              "net_execution_costs"
+            ],
+            "example": "gross_price_distance",
             "type": "string"
           },
           "success": {
@@ -5575,6 +5607,7 @@
         },
         "required": [
           "quoted_at",
+          "reward_basis",
           "success"
         ],
         "type": "object"
@@ -5639,6 +5672,33 @@
         },
         "required": [
           "asset"
+        ],
+        "type": "object"
+      },
+      "api1.PaperNetworkFee": {
+        "properties": {
+          "amount": {
+            "description": "Finite non-negative cash amount; separate from venue fee and slippage",
+            "type": "number"
+          },
+          "currency": {
+            "description": "Must equal the explicitly supplied settlement_currency",
+            "type": "string"
+          },
+          "quoted_at": {
+            "description": "Timezone-aware estimate timestamp within the last 120 seconds",
+            "type": "string"
+          },
+          "source": {
+            "description": "Caller estimate provenance; not an engine gas estimate",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency",
+          "quoted_at",
+          "source"
         ],
         "type": "object"
       },

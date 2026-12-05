@@ -806,3 +806,19 @@ def test_fresh_paper_cost_quote_transports_exact_strategy_and_preserves_no_quote
     result = client.execution.paper_cost_quote(request.model_dump(exclude_none=True))
     assert result.execution_cost_quote is None
     assert result.execution_cost_quote_reason == "unsupported"
+
+
+def test_paper_network_fee_is_transported_separately_in_actual_settlement_currency():
+    from mangrove_ai.models.execution import PaperCostQuoteRequest, PaperNetworkFee
+
+    gas = PaperNetworkFee(amount=0.25, currency="USDC", source="1inch_rpc", quoted_at="2026-12-05T20:00:00Z")
+    mock = MockTransport()
+    mock.add_response("POST", "/execution/paper-cost-quote", json={
+        "success": True, "quoted_at": "2026-12-05T20:00:00Z", "network_fee": gas.model_dump(),
+        "execution_cost_quote_reason": "unavailable"})
+    request = PaperCostQuoteRequest(strategy={"asset": "BTC", "quote_token": "USD"},
+        side="buy", reference_price=100, quantity=1, settlement_currency="USDC", network_fee=gas)
+    result = _make_client(mock).execution.paper_cost_quote(request)
+    assert mock.requests[0].json == request.model_dump(exclude_none=True)
+    assert result.network_fee == gas
+    assert result.execution_cost_quote is None

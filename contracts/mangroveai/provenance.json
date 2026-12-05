@@ -2,7 +2,7 @@
   "contracts": [
     {
       "path": "openapi.json",
-      "sha256": "d60285b1d50f6ba2ddd21bad36251b7d63201bec8c2de9e8ed1ab6638bd3fa40"
+      "sha256": "f6103e052a8511d1674d3a376c65acbd53153d04bf5558254aa5ceba8eaeb192"
     },
     {
       "path": "oracle-proxy-openapi.json",
@@ -14,7 +14,7 @@
     }
   ],
   "generation": "Real application factory and canonical config metadata in ci; temporary HelpBot namespace registration only; TCP/DNS attempts refused and fail export; bundled LiteLLM cost metadata; startup provider warm-up/directory setup disabled; overrides restored; no business handlers",
-  "source_commit": "4909fd8954ff6e27da7556ebe375bca539b62a5a",
+  "source_commit": "bb16644fe6254974beb009fb59a887e5f9b1bea8",
   "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "source_dirty": false,
   "source_files": [
@@ -96,7 +96,7 @@
     },
     {
       "path": "src/MangroveAI/domains/managers/routes.py",
-      "sha256": "6b219ec313c6c57554a1aa0f0bfd1b06af0b9342341184a86eedd231b9828034"
+      "sha256": "f25bef0c97e2e2148c842c86d55b8550d97bbc6fd7002451c280a1944369e742"
     },
     {
       "path": "src/MangroveAI/domains/managers/operations/exit_quote.py",
@@ -104,7 +104,7 @@
     },
     {
       "path": "src/MangroveAI/domains/managers/operations/paper_cost_quote.py",
-      "sha256": "b8fa4eac89b8e01aab7a3600f299dfe5a4cb4235d12253025f00806c2cb28af4"
+      "sha256": "ae7151b388b8224f7621189df3f40f5c94815c82228f52aed89eb4fa3a7ff8aa"
     },
     {
       "path": "src/MangroveAI/domains/managers/execution_costs.py",

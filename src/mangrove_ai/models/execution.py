@@ -220,6 +220,15 @@ class ExecutionCostQuote(MangroveModel):
     basis: Literal["reference_notional"]
 
 
+class PaperNetworkFee(MangroveModel):
+    """Caller-valued gas in settlement currency, separately booked exactly once."""
+
+    amount: float
+    currency: str
+    source: str
+    quoted_at: str
+
+
 class PaperCostQuoteRequest(MangroveModel):
     """One caller-owned paper fill; no signal evaluation or persisted mutation.
 
@@ -234,6 +243,8 @@ class PaperCostQuoteRequest(MangroveModel):
     quantity: float
     open_positions: list[dict[str, Any]] | None = None
     closed_positions: list[dict[str, Any]] | None = None
+    settlement_currency: str | None = None
+    network_fee: PaperNetworkFee | None = None
 
 
 class PaperCostQuoteResponse(MangroveModel):
@@ -241,8 +252,11 @@ class PaperCostQuoteResponse(MangroveModel):
 
     success: bool
     quoted_at: str
+    reward_basis: Literal["gross_price_distance", "net_execution_costs"] | None = None
     execution_cost_quote: ExecutionCostQuote | None = None
     execution_cost_quote_reason: str | None = None
+    network_fee: PaperNetworkFee | None = None
+    network_fee_reason: str | None = None
 
 
 class ExitQuoteRequest(MangroveModel):

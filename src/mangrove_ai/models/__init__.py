@@ -54,6 +54,7 @@ from .execution import (
     ExternalExecutionRequest,
     PaperCostQuoteRequest,
     PaperCostQuoteResponse,
+    PaperNetworkFee,
     Position,
     Trade,
 )
@@ -205,6 +206,7 @@ __all__ = [
     "ExecutionCostQuote",
     "PaperCostQuoteRequest",
     "PaperCostQuoteResponse",
+    "PaperNetworkFee",
     "ExternalExecutionOpenedEvent",
     "ExternalExecutionClosedEvent",
     "ExternalExecutionEvent",

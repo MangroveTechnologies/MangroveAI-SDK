@@ -2,7 +2,24 @@
 
 Issue: https://github.com/MangroveTechnologies/MangroveAI-SDK/issues/66
 
-## Current packages and patch candidate (2026-12-01 UTC)
+## Current packages and TypeScript candidate (2026-12-06 UTC)
+
+Python [`mangroveai` 2.8.2](https://pypi.org/project/mangroveai/2.8.2/) is published
+from SDK source `bf6916a91e4899d67c18960c60ddb776e18f9a6c`
+([release](https://github.com/MangroveTechnologies/MangroveAI-SDK/releases/tag/v2.8.2)).
+It carries the reviewed pause and backtest cost settings from merged
+[SDK103](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/103) and the
+contracts regenerated from MangroveAI `v7.13.0` in merged
+[SDK106](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/106).
+
+npm [`@mangrove-ai/sdk` 1.5.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.5.0)
+is still the latest TypeScript release. Since it, the generated TypeScript contract
+gained one optional input, `additional_response` on strategy updates. This source
+prepares TypeScript 1.6.0 for it; registry readback confirms 1.6.0 is absent.
+Publication follows human merge through `typescript-release.yml version=1.6.0`,
+first with `dry_run=true`.
+
+## Packages and patch candidate (2026-12-01 UTC)
 
 Python [`mangroveai` 2.8.0](https://pypi.org/project/mangroveai/2.8.0/)
 and npm [`@mangrove-ai/sdk` 1.5.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.5.0)

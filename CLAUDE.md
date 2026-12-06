@@ -4,10 +4,10 @@ This repository contains clients for the public MangroveAI services in both
 languages. Keep their package identities and capabilities distinct:
 
 - Python: PyPI `mangroveai`, import `from mangrove_ai import MangroveAI`, source
-  `src/mangrove_ai/`. Python 2.8.0 is published; this branch prepares the 2.8.1 patch.
+  `src/mangrove_ai/`. Python 2.8.2 is published.
 - TypeScript: npm `@mangrove-ai/sdk` 1.x, import
   `import { MangroveAI } from '@mangrove-ai/sdk'`, source `packages/typescript/`.
-  The published version is 1.5.0; this Python patch does not change TypeScript. Use the [guide](packages/typescript/README.md),
+  The published version is 1.5.0; 1.6.0 is the prepared source candidate. Use the [guide](packages/typescript/README.md),
   [migration notice](docs/typescript-package-migration.md) and [dated release status](docs/issue-66-release-handoff.md)
   before claiming registry availability.
 - MangroveMarkets moves to `@mangrove-ai/markets` 0.4.0 with its existing
@@ -81,13 +81,11 @@ The package name stays `mangroveai`; `mangrove_ai` is its import path.
 
 ## Current release preparation and recovery
 
-Registry readback December 1, 2026 confirms Python `mangroveai` 2.8.0 and
-TypeScript `@mangrove-ai/sdk` 1.5.0. Both include the async `verdict` and
-`failed_checks` fields from merged [SDK94](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/94),
-matching [API1591](https://github.com/MangroveTechnologies/MangroveAI/pull/1591).
-This branch prepares Python 2.8.1 for merged [SDK101](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/101):
-terminal `CALLER_LIMIT_REACHED` errors return immediately without automatic retry.
-The patch is not published yet. Source does not imply registry identity; never
+Registry readback December 6, 2026 confirms Python `mangroveai` 2.8.2 and
+TypeScript `@mangrove-ai/sdk` 1.5.0. This branch prepares TypeScript 1.6.0, which
+adds the optional `additional_response` input to strategy updates from the REST
+contract refreshed in merged [SDK103](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/103);
+Python is unchanged. The candidate is not published yet. Source does not imply registry identity; never
 publish changed bytes under an existing version. Dated prior checkpoints remain
 in [the release handoff](docs/issue-66-release-handoff.md).
 
@@ -103,13 +101,13 @@ Provenance records the clean API export at MangroveAI release tag `v7.13.0`
 API source review and production promotion are separate from actual serving
 API/Oracle acceptance and SDK package publication.
 
-The native `prepare-release.yml` workflow generated the Python 2.8.1 version commit. After
+The native `prepare-release.yml` workflow generates each Python version commit. After
 human merge, current-main verification, serving-contract acceptance and separate
 publication authorization, publish
 that exact committed version through `release.yml`. TypeScript
 uses `typescript-release.yml` with a committed candidate version, first
-`dry_run=true`. No agent merges or pushes tags manually. The reviewed API1525
-producer schema defaults to two consecutive losses. The older
+`dry_run=true`. No agent merges or pushes tags manually. The public execution
+contract defaults the circuit breaker to three consecutive losses (merged SDK103). The older
 [SDK82](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/82) and
 [API1518](https://github.com/MangroveTechnologies/MangroveAI/pull/1518)
 proposals are closed, not separate dependencies. Local-deployment availability

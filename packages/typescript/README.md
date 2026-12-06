@@ -12,8 +12,12 @@ published `@mangrove-ai/markets` 0.4.0. Read the [migration notice](https://gith
 before changing a pin. The old `@mangrove-ai/client` candidate was never published
 and will not become a registry alias.
 
-Registry readback December 1, 2026 confirms AI 1.5.0 is published. It includes
-optional async `verdict` and nullable `failed_checks` fields from
+Registry readback December 6, 2026 confirms AI 1.5.0 is the latest published
+version. This source prepares AI 1.6.0, which adds the optional
+`additional_response` input to strategy updates from the public REST contract
+refreshed in merged [SDK103](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/103).
+
+AI 1.5.0 added optional async `verdict` and nullable `failed_checks` fields from
 [API1591](https://github.com/MangroveTechnologies/MangroveAI/pull/1591), delivered
 through merged [SDK94](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/94).
 They preserve server decisions and accept future verdict strings.
@@ -21,7 +25,7 @@ They preserve server decisions and accept future verdict strings.
 AI 1.5.0 also includes order-book, trade-flow, and reported Hyperliquid
 liquidation-level operations. The local-deployment helper requires backend
 7.11.0 or later and actual capability serving acceptance, not merely an installed
-package. The Python 2.8.1 patch does not change the TypeScript package.
+package. Python releases are versioned separately.
 
 Check the [dated repository release status](https://github.com/MangroveTechnologies/MangroveAI-SDK/blob/main/docs/issue-66-release-handoff.md)
 for registry availability and verified versions. Source, a local package and a
@@ -38,7 +42,7 @@ is written there, with a name based on that revision's `package.json` version.
 Then install that reviewed archive in the consuming project, using its actual path:
 
 ```sh
-npm install /path/to/reviewed/mangrove-ai-sdk-1.5.0.tgz
+npm install /path/to/reviewed/mangrove-ai-sdk-1.6.0.tgz
 ```
 
 When installing a registry release, verify its exact version and package identity

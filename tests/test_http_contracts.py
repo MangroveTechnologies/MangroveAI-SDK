@@ -53,6 +53,35 @@ def test_explicit_transport_timeout_overrides_the_default():
     assert seen[0].extensions["timeout"]["read"] == 1.0
 
 
+@pytest.mark.parametrize("status, body, expected", [
+    (400, {"error": "validation_error", "code": "INVALID_REQUEST",
+           "message": "The paper fill request is malformed: strategy, open_positions and "
+                      "closed_positions must use the evaluation format"}, "ValidationError"),
+    (401, {"error": "authentication_error", "code": "UNAUTHORIZED",
+           "message": "Authentication required"}, "AuthenticationError"),
+    (403, {"error": "authorization_error", "code": "FORBIDDEN",
+           "message": "Missing strategy-read permission"}, "AuthorizationError"),
+])
+def test_paper_cost_quote_refusals_raise_the_engine_error_without_a_quote(status, body, expected):
+    import mangrove_ai.exceptions as sdk_errors
+
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        return httpx.Response(status, json=body)
+
+    payload = {"strategy": {"asset": "BTC"}, "side": "sell", "reference_price": 100, "quantity": 1,
+               "open_positions": [{}]}
+    with client_for(handler, auto_auth=False) as client, pytest.raises(getattr(sdk_errors, expected)) as raised:
+        client.execution.paper_cost_quote(payload)
+    assert [request.url.path for request in seen] == ["/api/v1/execution/paper-cost-quote"]
+    assert json.loads(seen[0].content) == payload
+    assert raised.value.status_code == status
+    assert raised.value.code == body["code"]
+    assert raised.value.message == body["message"]
+
+
 @pytest.mark.parametrize("timeout", [0, -1, float("nan"), float("inf"), True])
 def test_invalid_timeout_fails_before_http(timeout):
     with pytest.raises(ConfigurationError, match="finite positive"):

@@ -2,7 +2,7 @@
 
 Issue: https://github.com/MangroveTechnologies/MangroveAI-SDK/issues/66
 
-## Current packages and TypeScript candidate (2026-12-06 UTC)
+## Current packages and paper cost quote candidates (2026-12-06 UTC)
 
 Python [`mangroveai` 2.8.2](https://pypi.org/project/mangroveai/2.8.2/) is published
 from SDK source `bf6916a91e4899d67c18960c60ddb776e18f9a6c`
@@ -12,12 +12,20 @@ It carries the reviewed pause and backtest cost settings from merged
 contracts regenerated from MangroveAI `v7.13.0` in merged
 [SDK106](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/106).
 
-npm [`@mangrove-ai/sdk` 1.5.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.5.0)
-is still the latest TypeScript release. Since it, the generated TypeScript contract
-gained one optional input, `additional_response` on strategy updates. This source
-prepares TypeScript 1.6.0 for it; registry readback confirms 1.6.0 is absent.
-Publication follows human merge through `typescript-release.yml version=1.6.0`,
-first with `dry_run=true`.
+npm [`@mangrove-ai/sdk` 1.6.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.6.0)
+is the latest TypeScript release, published from SDK source
+`03ecb765fae0d8cdfee8302630a61c7a5dd81d96`
+([release](https://github.com/MangroveTechnologies/MangroveAI-SDK/releases/tag/typescript-v1.6.0)).
+It has the optional `additional_response` input on strategy updates and no paper
+cost quote operation.
+
+This source prepares Python 2.9.0 and TypeScript 1.7.0. Both carry the paper cost
+quote from [SDK107](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/107):
+Python `client.execution.paper_cost_quote()` and the TypeScript generated operation
+`POST /api/v1/execution/paper-cost-quote`. Registry readback confirms Python 2.9.0
+and TypeScript 1.7.0 are absent. Publication waits for MangroveAI 7.14.0 in
+production, then follows human merge through `release.yml version=2.9.0` and
+`typescript-release.yml version=1.7.0`, the latter first with `dry_run=true`.
 
 ## Packages and patch candidate (2026-12-01 UTC)
 

@@ -12,10 +12,17 @@ published `@mangrove-ai/markets` 0.4.0. Read the [migration notice](https://gith
 before changing a pin. The old `@mangrove-ai/client` candidate was never published
 and will not become a registry alias.
 
-Registry readback December 6, 2026 confirms AI 1.5.0 is the latest published
-version. This source prepares AI 1.6.0, which adds the optional
-`additional_response` input to strategy updates from the public REST contract
-refreshed in merged [SDK103](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/103).
+Registry readback December 6, 2026 confirms AI 1.6.0 is the latest published
+version. It has the optional `additional_response` input on strategy updates from
+the public REST contract refreshed in merged [SDK103](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/103),
+and no paper cost quote operation.
+
+This source prepares AI 1.7.0, which adds the paper cost quote operation
+`POST /api/v1/execution/paper-cost-quote` from
+[SDK107](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/107). Call it
+through the generated surface as
+`client.request('POST /api/v1/execution/paper-cost-quote', { body })`. It needs a
+backend at MangroveAI 7.14.0 or later; AI 1.7.0 is not published.
 
 AI 1.5.0 added optional async `verdict` and nullable `failed_checks` fields from
 [API1591](https://github.com/MangroveTechnologies/MangroveAI/pull/1591), delivered
@@ -42,7 +49,7 @@ is written there, with a name based on that revision's `package.json` version.
 Then install that reviewed archive in the consuming project, using its actual path:
 
 ```sh
-npm install /path/to/reviewed/mangrove-ai-sdk-1.6.0.tgz
+npm install /path/to/reviewed/mangrove-ai-sdk-1.7.0.tgz
 ```
 
 When installing a registry release, verify its exact version and package identity

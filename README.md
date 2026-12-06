@@ -9,15 +9,15 @@ separate product, not the TypeScript version of this API.
 
 ## Choose a client
 
-Python [`mangroveai` 2.8.0](https://pypi.org/project/mangroveai/2.8.0/)
-and npm [`@mangrove-ai/sdk` 1.5.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.5.0)
-are published (registry readback December 1, 2026). They include the four
+Python [`mangroveai` 2.8.2](https://pypi.org/project/mangroveai/2.8.2/)
+and npm [`@mangrove-ai/sdk` 1.6.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.6.0)
+are published (registry readback December 6, 2026). They include the four
 [book, flow, and liquidation-level reads](docs/bitcoin-market-data.md) and async
 backtest `verdict` and `failed_checks` fields from merged
 [SDK94](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/94).
-Python 2.8.1 is the unpublished patch candidate for
-[SDK101](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/101):
-terminal daily provider-cap errors return immediately without automatic retry.
+Python 2.9.0 and TypeScript 1.7.0 are the unpublished candidates for the paper cost
+quote from [SDK107](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/107);
+their publication waits for MangroveAI 7.14.0 in production.
 See the [release handoff](docs/issue-66-release-handoff.md) for provenance and
 historical package and contract checkpoints.
 

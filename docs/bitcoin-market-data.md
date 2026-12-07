@@ -1,9 +1,9 @@
 # Bitcoin order books, trade flow, and liquidation levels
 
-These additions are prepared for Python 2.8.0 and TypeScript 1.5.0. They depend on the matching [MangroveAI operations](https://github.com/MangroveTechnologies/MangroveAI/pull/1660)
+These operations are in Python 2.8.0 and TypeScript 1.5.0 and every later release. They depend on the matching [MangroveAI operations](https://github.com/MangroveTechnologies/MangroveAI/pull/1660)
 and [MangroveRoots provider implementation](https://github.com/MangroveTechnologies/MangroveRoots/pull/105).
-They are not a statement that a
-published SDK or deployed API already serves them. Provider configuration and
+A published SDK is not a statement that a
+deployed API serves them. Provider configuration and
 account entitlements still apply.
 
 The Python methods below each request one bounded REST read. The examples disable

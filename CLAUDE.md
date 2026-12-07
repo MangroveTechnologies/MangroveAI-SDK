@@ -4,10 +4,10 @@ This repository contains clients for the public MangroveAI services in both
 languages. Keep their package identities and capabilities distinct:
 
 - Python: PyPI `mangroveai`, import `from mangrove_ai import MangroveAI`, source
-  `src/mangrove_ai/`. Python 2.8.2 is published.
+  `src/mangrove_ai/`. Python 2.8.2 is published; 2.9.0 is the prepared source candidate.
 - TypeScript: npm `@mangrove-ai/sdk` 1.x, import
   `import { MangroveAI } from '@mangrove-ai/sdk'`, source `packages/typescript/`.
-  The published version is 1.5.0; 1.6.0 is the prepared source candidate. Use the [guide](packages/typescript/README.md),
+  The published version is 1.6.0; 1.7.0 is the prepared source candidate. Use the [guide](packages/typescript/README.md),
   [migration notice](docs/typescript-package-migration.md) and [dated release status](docs/issue-66-release-handoff.md)
   before claiming registry availability.
 - MangroveMarkets moves to `@mangrove-ai/markets` 0.4.0 with its existing
@@ -82,10 +82,13 @@ The package name stays `mangroveai`; `mangrove_ai` is its import path.
 ## Current release preparation and recovery
 
 Registry readback December 6, 2026 confirms Python `mangroveai` 2.8.2 and
-TypeScript `@mangrove-ai/sdk` 1.5.0. This branch prepares TypeScript 1.6.0, which
-adds the optional `additional_response` input to strategy updates from the REST
-contract refreshed in merged [SDK103](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/103);
-Python is unchanged. The candidate is not published yet. Source does not imply registry identity; never
+TypeScript `@mangrove-ai/sdk` 1.6.0. Published 1.6.0 has the optional
+`additional_response` input on strategy updates and no paper cost quote operation.
+This source prepares Python 2.9.0 and TypeScript 1.7.0 for the paper cost quote from
+[SDK107](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/107): Python
+`client.execution.paper_cost_quote()` and the TypeScript generated operation
+`POST /api/v1/execution/paper-cost-quote`. Neither candidate is published, and
+publication waits for MangroveAI 7.14.0 in production. Source does not imply registry identity; never
 publish changed bytes under an existing version. Dated prior checkpoints remain
 in [the release handoff](docs/issue-66-release-handoff.md).
 

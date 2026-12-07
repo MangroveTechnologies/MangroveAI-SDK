@@ -96,8 +96,8 @@ that package identity and its installed-distribution checks, plus the contract
 and serialization changes from closed [PR85](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/85). The current public
 contract inputs include the four market microstructure operations from merged
 [SDK99](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/99).
-Provenance records the clean API export at MangroveAI release tag `v7.13.0`
-(`75d0f1094d7ef23cd147e9968aad7dc38f9596a0`) and its source-file hashes.
+Provenance records the clean API export at MangroveAI 7.14.0 release source commit
+`806feb9b62f9f612455d60e3dc8d6205ce3579ce` and its source-file hashes.
 API source review and production promotion are separate from actual serving
 API/Oracle acceptance and SDK package publication.
 

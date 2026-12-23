@@ -14,7 +14,7 @@
     }
   ],
   "generation": "Real application factory and canonical config metadata in ci; temporary HelpBot namespace registration only; TCP/DNS attempts refused and fail export; bundled LiteLLM cost metadata; startup provider warm-up/directory setup disabled; overrides restored; no business handlers",
-  "source_commit": "cc64a3512cd52369b55e2584c245f10712008545",
+  "source_commit": "d6ad9e8542944e1b696d547056f8b9d1f5aa1801",
   "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "source_dirty": false,
   "source_files": [
@@ -88,11 +88,11 @@
     },
     {
       "path": "src/MangroveAI/domains/managers/risk_manager.py",
-      "sha256": "79122d165c2a0ea73e89ad2e570de8f264874eab9966a80b7ae7db9ebd8f0cba"
+      "sha256": "8647e596e016804c8b486c7ccab94b082b1ab2967105b675096269ec0d6d8a95"
     },
     {
       "path": "src/MangroveAI/domains/managers/account_manager.py",
-      "sha256": "4ae5a068832ed8331b7efac7b5d31942c6dae6bca19a1c593637a702c52604d2"
+      "sha256": "b9ff6770a36b0835d3c92fbb8b45e78403e00f89a860f79c4b0327ed4656c0de"
     },
     {
       "path": "src/MangroveAI/domains/managers/routes.py",
@@ -116,11 +116,11 @@
     },
     {
       "path": "src/MangroveAI/domains/agent/michael/tools/strategies.py",
-      "sha256": "29bb28a39b6dd572afd187b669d3f578adf04a4c7a2eaf13d88e3126004656cf"
+      "sha256": "a40dd540740b8e52c41536bd9e816486eb68c187ad8ecc8efb3c3c5abd58abc6"
     },
     {
       "path": "src/MangroveAI/domains/agent/michael/tools/backtests.py",
-      "sha256": "04350cae1437f38737dd460bc1a19cb200885a8d630179536912de82adda238a"
+      "sha256": "e4eb3db2f3a7482b540ac97daff693ca5f3a81e0c6a64f38556ae4bb22347c46"
     },
     {
       "path": "src/MangroveAI/domains/market_data/routes.py",

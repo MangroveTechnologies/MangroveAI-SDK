@@ -208,6 +208,34 @@ test('canonical workflow forwards the request and preserves the server decision'
   assert.deepEqual(await sdk.strategyWorkflow.getStrategy({ body: { strategy_id: 'fixture-id' } }), decision);
 });
 
+test('canonical V3 workflow carries the source dataset and zero opening units', async () => {
+  const saved = { status: 'draft', strategy_id: 's1' };
+  const opening = { initial_balance: 10000, initial_asset_balance: 0 };
+  const submitted = { backtest_id: 'b1', status: 'running', opening_balances: opening };
+  const save = {
+    asset: 'ETH', strategy_name: 'Fixture', source_experiment_id: 'exp1',
+    source_run_index: 0, source_config_hash: 'recorded-config',
+    source_data_file_path: 'input-2026-08/eth_binance_4h.csv',
+  };
+  const backtest = {
+    strategy_id: 's1', start_date: '2026-08-01', end_date: '2026-09-01', ...opening,
+  };
+  const calls = [
+    ['/api/v1/strategy-workflow/save_strategy', save, saved],
+    ['/api/v1/strategy-workflow/run_backtest', backtest, submitted],
+  ];
+  const sdk = client(async (url, options) => {
+    const [path, request, response] = calls.shift();
+    assert.equal(new URL(url).pathname, path);
+    assert.deepEqual(JSON.parse(options.body), request);
+    return json(response);
+  });
+
+  assert.deepEqual(await sdk.strategyWorkflow.saveStrategy({ body: save }), saved);
+  assert.deepEqual(await sdk.strategyWorkflow.runBacktest({ body: backtest }), submitted);
+  assert.equal(calls.length, 0);
+});
+
 test('shared unauthorized fixture surfaces 401 rather than empty success', async () => {
   await assert.rejects(client(async () => json(await fixture('unauthorized'), 401)).users.getMyMetrics(), error => error instanceof APIError && error.status === 401);
 });

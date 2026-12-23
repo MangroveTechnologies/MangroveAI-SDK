@@ -118,7 +118,7 @@ def test_backtest_trades_and_markets_use_the_workflow_endpoints():
     assert mock.requests[-1].json == {'asset': 'BTC'}
 
 
-def test_engine_source_hash_is_forwarded_unchanged():
+def test_engine_source_identity_is_forwarded_unchanged():
     mock = MockTransport()
     mock.add_response('POST', '/strategy-workflow/save_strategy', json={
         'strategy_id': 's1', 'created': True, 'name': 'BTC', 'asset': 'BTC', 'status': 'draft',
@@ -129,9 +129,11 @@ def test_engine_source_hash_is_forwarded_unchanged():
     client.strategy_workflow.save_strategy(SaveStrategyRequest(
         strategy_name='BTC', asset='BTC', source_experiment_id='experiment',
         source_run_index=0, source_config_hash='selected-config',
+        source_data_file_path='input-2026-08/eth_binance_4h.csv',
     ))
     assert mock.requests[-1].json['source_config_hash'] == 'selected-config'
     assert mock.requests[-1].json['source_run_index'] == 0
+    assert mock.requests[-1].json['source_data_file_path'] == 'input-2026-08/eth_binance_4h.csv'
 
 
 def test_skill_optional_tools_are_typed_and_backwards_compatible():
@@ -141,3 +143,21 @@ def test_skill_optional_tools_are_typed_and_backwards_compatible():
                 required_tools=['save_strategy'])
     assert SkillDocument(**body).optional_tools == []
     assert SkillDocument(**body, optional_tools=['propose_adopt']).optional_tools == ['propose_adopt']
+
+
+@pytest.mark.parametrize('cash,units', [(10000.0, 0.0), (0.0, 12.5), (None, None)])
+def test_backtest_opening_balances_preserve_zero_and_allow_server_defaults(cash, units):
+    mock = MockTransport()
+    balances = {'initial_balance': cash, 'initial_asset_balance': units}
+    opening = balances if cash is not None else {'initial_balance': 5000.0, 'initial_asset_balance': 2.0}
+    response = {'backtest_id': 'b1', 'opening_balances': opening, 'generation': 18}
+    mock.add_response('POST', '/strategy-workflow/run_backtest', json=response)
+    client = MangroveAI(api_key='test_key', environment='local', httpx_client=mock)
+
+    result = client.strategy_workflow.run_backtest('s1', '2026-08-01', '2026-09-01', **balances)
+
+    assert result == response
+    expected = {'strategy_id': 's1', 'start_date': '2026-08-01', 'end_date': '2026-09-01'}
+    if cash is not None:
+        expected.update(balances)
+    assert mock.requests[-1].json == expected

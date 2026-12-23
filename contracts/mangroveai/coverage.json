@@ -8,11 +8,11 @@
   "contracts": [
     {
       "path": "execution-config.schema.json",
-      "sha256": "be82019eca6a85acaa012b2438062b6bbe724e3c446027089ac95a82fad50ff3"
+      "sha256": "987ca11056e169c0cfd01ba793d23cbd6d712f94eb3e792f260eec93cb44106c"
     },
     {
       "path": "openapi.json",
-      "sha256": "f6103e052a8511d1674d3a376c65acbd53153d04bf5558254aa5ceba8eaeb192"
+      "sha256": "c81d96b693fc8f09ef17cd053671721df86e86d271d406b50d81ad2357085fc8"
     },
     {
       "path": "oracle-proxy-openapi.json",
@@ -2329,6 +2329,17 @@
       "python_direct_bindings": [
         "StrategyWorkflowService.screen_candidates"
       ],
+      "request": "declared",
+      "response": "opaque-or-no-content",
+      "runtime_payload_verified": false,
+      "schema_status": "registered-restx-declaration",
+      "typescript": "request(operation, options)",
+      "typescript_transport": "json-or-no-content"
+    },
+    {
+      "contract": "openapi.json",
+      "operation": "POST /api/v1/strategy-workflow/screen_signal_entries",
+      "python_direct_bindings": [],
       "request": "declared",
       "response": "opaque-or-no-content",
       "runtime_payload_verified": false,

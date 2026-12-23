@@ -49,9 +49,20 @@ class StrategyWorkflowService(BaseService):
                              json={"asset": asset, "candidates": candidates})
 
     def run_backtest(self, strategy_id: str, start_date: str, end_date: str,
-                     **options: Any) -> dict[str, Any]:
-        return self._request("POST", "/strategy-workflow/run_backtest", json={
-            "strategy_id": strategy_id, "start_date": start_date, "end_date": end_date, **options})
+                     *, initial_balance: float | None = None,
+                     initial_asset_balance: float | None = None, **options: Any) -> dict[str, Any]:
+        """Submit a saved strategy for backtesting.
+
+        For V3, pass opening cash and asset units together or omit both to reuse
+        the saved run's opening balances when available. The server validates the
+        pair and records the opening balances it actually used.
+        """
+        body = {"strategy_id": strategy_id, "start_date": start_date, "end_date": end_date, **options}
+        if initial_balance is not None:
+            body["initial_balance"] = initial_balance
+        if initial_asset_balance is not None:
+            body["initial_asset_balance"] = initial_asset_balance
+        return self._request("POST", "/strategy-workflow/run_backtest", json=body)
 
     def get_backtest(self, backtest_id: str) -> dict[str, Any]:
         return self._request("POST", "/strategy-workflow/get_backtest", json={"backtest_id": backtest_id})

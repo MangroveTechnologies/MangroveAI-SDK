@@ -5,9 +5,16 @@ and TypeScript clients. `provenance.json` records the backend source commit,
 source hashes and exported-document hashes. No real user, API key, session token
 or account record belongs here.
 
-The current inputs are an offline export of clean MangroveAI 7.14.0 release
-source commit `806feb9b62f9f612455d60e3dc8d6205ce3579ce` on `main`. `provenance.json`
-names that commit; no `v7.14.0` tag is recorded. The source contains
+The V3 strategy handoff inputs are from the offline backend source recorded in
+`provenance.json`. The clients pass `source_data_file_path` when saving a run
+and preserve explicit zero opening cash or asset units in a V3 backtest. The
+server validates both balances and returns the opening balances it used. The
+export also picks up intervening public backend changes since the previous SDK
+snapshot. The Oracle proxy contract is unchanged. Ship after the V3 handoff API
+is deployed.
+
+The preceding inputs were an offline export of clean MangroveAI 7.14.0 release
+source commit `806feb9b62f9f612455d60e3dc8d6205ce3579ce` on `main`. The source contains
 https://github.com/MangroveTechnologies/MangroveAI/pull/1693 and
 https://github.com/MangroveTechnologies/MangroveAI/pull/1694.
 The inputs add fresh paper fill quotes, exact cash-floor semantics and explicit

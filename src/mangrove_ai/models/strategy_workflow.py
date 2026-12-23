@@ -16,6 +16,7 @@ class SaveStrategyRequest(BaseModel):
     source_experiment_id: str | None = None
     source_run_index: int | None = None
     source_config_hash: str | None = None
+    source_data_file_path: str | None = None
     quote_token: str | None = None
     market_data_venue: str | None = None
 

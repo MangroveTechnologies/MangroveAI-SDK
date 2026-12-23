@@ -128,6 +128,11 @@ const invalidModel: ExecutionConfiguration = { cooldown_model: 'invented' };
 const invalidBreakerCount: ExecutionConfiguration = { circuit_breaker: { consecutive_loss_limit: '2' } };
 // @ts-expect-error Normalized pause bars are numbers, not numeric strings.
 const invalidPauseBars: ExecutionConfiguration = { circuit_breaker: { pause_bars: '36' } };
+const coreAllocationWhileHeld: ExecutionConfiguration = { core_rebalance_while_halted: true };
+// @ts-expect-error The engine declares a boolean for the optional V3 core policy.
+const invalidCoreAllocationWhileHeld: ExecutionConfiguration = { core_rebalance_while_halted: 'true' };
+void coreAllocationWhileHeld;
+void invalidCoreAllocationWhileHeld;
 // @ts-expect-error The finite breaker object has no invented knobs.
 const invalidBreakerField: ExecutionConfiguration = { circuit_breaker: { invented_limit: 2 } };
 void invalidModel;
@@ -143,6 +148,17 @@ void barsTransport;
 void sdk.request('POST /api/v1/strategy-workflow/save_strategy', {
   body: { strategy_name: 'Fixture', asset: 'ETH', constraints: { max_risk_per_trade: '0.01', unknown_legacy: [1, null] } },
 });
+
+// A source dataset disambiguates identical runs on different windows.
+void sdk.strategyWorkflow.saveStrategy({ body: {
+  asset: 'ETH', strategy_name: 'Fixture', source_experiment_id: 'experiment',
+  source_run_index: 0, source_config_hash: 'recorded-config',
+  source_data_file_path: 'input-2026-08/eth_binance_4h.csv',
+} });
+void sdk.strategyWorkflow.runBacktest({ body: {
+  strategy_id: 'fixture-id', start_date: '2026-08-01', end_date: '2026-09-01',
+  initial_balance: 10000, initial_asset_balance: 0,
+} });
 
 // The named local snapshot read uses the canonical server operation contract.
 void sdk.strategies.localDeployment('11111111-2222-3333-4444-555555555555', { assetClass: 'crypto' });

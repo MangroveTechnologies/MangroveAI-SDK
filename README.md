@@ -9,15 +9,14 @@ separate product, not the TypeScript version of this API.
 
 ## Choose a client
 
-Python [`mangroveai` 2.8.2](https://pypi.org/project/mangroveai/2.8.2/)
-and npm [`@mangrove-ai/sdk` 1.6.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.6.0)
-are published (registry readback December 6, 2026). They include the four
-[book, flow, and liquidation-level reads](docs/bitcoin-market-data.md) and async
-backtest `verdict` and `failed_checks` fields from merged
-[SDK94](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/94).
-Python 2.9.0 and TypeScript 1.7.0 are the unpublished candidates for the paper cost
-quote from [SDK107](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/107);
-their publication waits for MangroveAI 7.14.0 in production.
+Python [`mangroveai` 2.9.0](https://pypi.org/project/mangroveai/2.9.0/)
+and npm [`@mangrove-ai/sdk` 1.7.0](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.7.0)
+were published on December 7, 2026. Both support the
+[paper cost quote](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/107).
+
+The next client releases add [funded V3 retests](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/110).
+When saving a run, pass its original `source_data_file_path`. When retesting a V3
+strategy, supply both opening balances, including any explicit zero.
 See the [release handoff](docs/issue-66-release-handoff.md) for provenance and
 historical package and contract checkpoints.
 
@@ -40,9 +39,9 @@ and [dated release handoff](docs/issue-66-release-handoff.md). The former
 
 The TypeScript client has named `users`, `signals`, `strategies`, `strategyWorkflow` and
 `backtesting` helpers plus a generic typed `request(operation, options)` surface.
-The current public contract classifies 280 method/path operations across core
+The current public contract classifies 282 method/path operations across core
 and Oracle proxy REST, including 12 v2 operations; this is generated declaration
-coverage, not live endpoint acceptance. Of these, 276 use JSON/no-content, one
+coverage, not live endpoint acceptance. Of these, 278 use JSON/no-content, one
 requires a separate redirect flow and three require a streaming/non-JSON client.
 It is not a drop-in copy of Python's service methods. It does not supply MCP/OAuth
 discovery, the separate legacy KB-host client, x402 signing or SSE consumption.

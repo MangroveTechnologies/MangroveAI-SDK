@@ -2,7 +2,7 @@
   "contracts": [
     {
       "path": "openapi.json",
-      "sha256": "c81d96b693fc8f09ef17cd053671721df86e86d271d406b50d81ad2357085fc8"
+      "sha256": "cb26fb80f69b6306a0f7ed576128885c3cb84545d702ba99981c0b488f7b9f24"
     },
     {
       "path": "oracle-proxy-openapi.json",
@@ -14,7 +14,7 @@
     }
   ],
   "generation": "Real application factory and canonical config metadata in ci; temporary HelpBot namespace registration only; TCP/DNS attempts refused and fail export; bundled LiteLLM cost metadata; startup provider warm-up/directory setup disabled; overrides restored; no business handlers",
-  "source_commit": "d6ad9e8542944e1b696d547056f8b9d1f5aa1801",
+  "source_commit": "a36e2c1e658d70ef1519d5e5aa6847bd74a89e2e",
   "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "source_dirty": false,
   "source_files": [
@@ -68,7 +68,7 @@
     },
     {
       "path": "src/MangroveAI/domains/config/services.py",
-      "sha256": "67c5b071fa1aee6dcdfb1125965b7f6cc0479705b9d816c2eb846a2cf2fad2cf"
+      "sha256": "6e99f8c4ef60808c3342dba992c4cc3f27298be863803680ff1d5d13504b1dc0"
     },
     {
       "path": "src/MangroveAI/domains/config/execution_schema.py",
@@ -92,11 +92,11 @@
     },
     {
       "path": "src/MangroveAI/domains/managers/account_manager.py",
-      "sha256": "b9ff6770a36b0835d3c92fbb8b45e78403e00f89a860f79c4b0327ed4656c0de"
+      "sha256": "fdce66f1e96fb306ddc919392806413b90cdbf54f7da7e48dcdc4f6d6913f602"
     },
     {
       "path": "src/MangroveAI/domains/managers/routes.py",
-      "sha256": "abdd5891d5961aea88bcccc1a4720c60dc7a2c0c8cd82ce4245755b89a23dfc2"
+      "sha256": "2a829f54734498574234c8892ffbf04db9848facc17276fd17de884b8ee762d6"
     },
     {
       "path": "src/MangroveAI/domains/managers/operations/exit_quote.py",
@@ -104,7 +104,7 @@
     },
     {
       "path": "src/MangroveAI/domains/managers/operations/paper_cost_quote.py",
-      "sha256": "03ae1ad62df5003a597c51471239d6b01a3543e51cccd95ce71a5527cae210f3"
+      "sha256": "03b973fe4ceb7cc9b303ef9ed5680c5aeedfe8367311f1ba352fb4c417cb6e75"
     },
     {
       "path": "src/MangroveAI/domains/managers/execution_costs.py",

@@ -211,14 +211,14 @@ test('canonical workflow forwards the request and preserves the server decision'
 test('canonical V3 workflow carries the source dataset and zero opening units', async () => {
   const saved = { status: 'draft', strategy_id: 's1' };
   const opening = { initial_balance: 10000, initial_asset_balance: 0 };
-  const submitted = { backtest_id: 'b1', status: 'running', opening_balances: opening };
+  const submitted = { backtest_id: 'b1', status: 'running', generation: 18, opening_balances: opening };
   const save = {
     asset: 'ETH', strategy_name: 'Fixture', source_experiment_id: 'exp1',
     source_run_index: 0, source_config_hash: 'recorded-config',
     source_data_file_path: 'input-2026-08/eth_binance_4h.csv',
   };
   const backtest = {
-    strategy_id: 's1', start_date: '2026-08-01', end_date: '2026-09-01', ...opening,
+    strategy_id: 's1', start_date: '2026-08-01', end_date: '2026-09-01', ...opening, engine_generation: 18,
   };
   const calls = [
     ['/api/v1/strategy-workflow/save_strategy', save, saved],

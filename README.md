@@ -15,8 +15,8 @@ were published on December 7, 2026. Both support the
 [paper cost quote](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/107).
 
 The next client releases add [funded V3 retests](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/110).
-When saving a run, pass its original `source_data_file_path`. When retesting a V3
-strategy, supply both opening balances, including any explicit zero.
+See [Retest a funded V3 strategy](#retest-a-funded-v3-strategy) for opening balances,
+engine selection and recovery after an interrupted request.
 See the [release handoff](docs/issue-66-release-handoff.md) for provenance and
 historical package and contract checkpoints.
 
@@ -147,6 +147,50 @@ not source, browser bundles or prompts. Publication does not deploy an API.
 The remaining examples and service reference below describe the Python SDK;
 use the [TypeScript guide](packages/typescript/README.md) for its helper and generic
 request interfaces.
+
+## Retest a funded V3 strategy
+
+Use a client from this source or a release containing the funded retest changes.
+Complete [setup](#setup) and use a strategy your account can access. If saving
+from a sweep, keep the original experiment ID, run index, configuration hash and
+`source_data_file_path` together. Copy the path exactly from the selected run.
+
+The examples use the clients from [First API call](#first-api-call). Replace
+`strategy_id` or `strategyId` with the saved strategy ID and choose a window
+covered by its market data. Each example submits one simulation and can consume
+backtest quota. It does not start trading or deposit funds.
+
+```python
+run = client.strategy_workflow.run_backtest(
+    strategy_id, "2026-08-01", "2026-09-01",
+    initial_balance=10000, initial_asset_balance=0, engine_generation=18,
+)
+print(run["backtest_id"], run["generation"], run["opening_balances"])
+```
+
+```typescript
+const run = await client.strategyWorkflow.runBacktest({ body: {
+  strategy_id: strategyId, start_date: "2026-08-01", end_date: "2026-09-01",
+  initial_balance: 10000, initial_asset_balance: 0, engine_generation: 18,
+} });
+console.log(run);
+```
+
+- Cash is in quote currency. Asset balance is in units of the base asset.
+  Pass both values together, including zero. Omit both only to reuse opening
+  balances recorded with a V3 source run. If those are missing, supply the pair.
+- For a historical comparison, set the original engine generation explicitly.
+  Omitting it selects the server default. Check the returned `generation`,
+  `opening_balances`, market and costs before comparing results. If the service
+  asks you to confirm signal defaults, review them before setting
+  `acknowledge_defaults` to true.
+- A `backtest_id` and `running` mean the service accepted the request. Read the
+  result later with `client.strategy_workflow.get_backtest(run_id)` or
+  `client.strategyWorkflow.getBacktest({ body: { backtest_id: runId } })`.
+  After a timeout, check `list_backtests(strategy_id=strategy_id)` on the Python
+  workflow or `listBacktests({ body: { strategy_id: strategyId } })` on the
+  TypeScript workflow before retrying. If the server reports a duplicate, look
+  up the existing run and confirm its funding before reusing the result.
 
 ## Local deployment snapshot
 

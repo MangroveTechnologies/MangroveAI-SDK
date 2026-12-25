@@ -19,8 +19,8 @@ Use `client.request('POST /api/v1/execution/paper-cost-quote', { body })`
 with a backend at MangroveAI 7.14.0 or later.
 
 The 1.8.0 release candidate adds [funded V3 retests](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/110).
-Preserve the source dataset when saving a run. For a V3 retest, supply both
-`initial_balance` and `initial_asset_balance`, including explicit zeros.
+See the [funded retest example](https://github.com/MangroveTechnologies/MangroveAI-SDK#retest-a-funded-v3-strategy)
+for opening cash, asset units, generation selection and interrupted requests.
 
 AI 1.5.0 added optional async `verdict` and nullable `failed_checks` fields from
 [API1591](https://github.com/MangroveTechnologies/MangroveAI/pull/1591), delivered

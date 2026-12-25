@@ -8556,7 +8556,7 @@
             "type": "number"
           },
           "core_skip_reason": {
-            "description": "Why no core order was placed (both_below_minimum, below_min_trade_amount, limited_by_minimum, waiting_for_open_trades); null when one was placed, none was due, or the UTC day already has one",
+            "description": "Why no core order was placed (both_below_minimum, below_min_trade_amount, limited_by_minimum, waiting_for_open_trades, pending_core_or_untyped_order); null when one was placed, none was due, or the UTC day already has one",
             "type": "string"
           },
           "core_weight": {

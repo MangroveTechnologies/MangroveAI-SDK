@@ -154,10 +154,10 @@ def test_backtest_opening_balances_preserve_zero_and_allow_server_defaults(cash,
     mock.add_response('POST', '/strategy-workflow/run_backtest', json=response)
     client = MangroveAI(api_key='test_key', environment='local', httpx_client=mock)
 
-    result = client.strategy_workflow.run_backtest('s1', '2026-08-01', '2026-09-01', **balances)
+    result = client.strategy_workflow.run_backtest('s1', '2026-08-01', '2026-09-01', engine_generation=18, **balances)
 
     assert result == response
-    expected = {'strategy_id': 's1', 'start_date': '2026-08-01', 'end_date': '2026-09-01'}
+    expected = {'strategy_id': 's1', 'start_date': '2026-08-01', 'end_date': '2026-09-01', 'engine_generation': 18}
     if cash is not None:
         expected.update(balances)
     assert mock.requests[-1].json == expected

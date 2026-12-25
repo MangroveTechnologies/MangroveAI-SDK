@@ -12,17 +12,15 @@ published `@mangrove-ai/markets` 0.4.0. Read the [migration notice](https://gith
 before changing a pin. The old `@mangrove-ai/client` candidate was never published
 and will not become a registry alias.
 
-Registry readback December 6, 2026 confirms AI 1.6.0 is the latest published
-version. It has the optional `additional_response` input on strategy updates from
-the public REST contract refreshed in merged [SDK103](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/103),
-and no paper cost quote operation.
+The [published 1.7.0 package](https://www.npmjs.com/package/@mangrove-ai/sdk/v/1.7.0)
+includes the paper cost quote operation from
+[SDK107](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/107).
+Use `client.request('POST /api/v1/execution/paper-cost-quote', { body })`
+with a backend at MangroveAI 7.14.0 or later.
 
-This source prepares AI 1.7.0, which adds the paper cost quote operation
-`POST /api/v1/execution/paper-cost-quote` from
-[SDK107](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/107). Call it
-through the generated surface as
-`client.request('POST /api/v1/execution/paper-cost-quote', { body })`. It needs a
-backend at MangroveAI 7.14.0 or later; AI 1.7.0 is not published.
+The 1.8.0 release candidate adds [funded V3 retests](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/110).
+See the [funded retest example](https://github.com/MangroveTechnologies/MangroveAI-SDK#retest-a-funded-v3-strategy)
+for opening cash, asset units, generation selection and interrupted requests.
 
 AI 1.5.0 added optional async `verdict` and nullable `failed_checks` fields from
 [API1591](https://github.com/MangroveTechnologies/MangroveAI/pull/1591), delivered
@@ -49,7 +47,7 @@ is written there, with a name based on that revision's `package.json` version.
 Then install that reviewed archive in the consuming project, using its actual path:
 
 ```sh
-npm install /path/to/reviewed/mangrove-ai-sdk-1.7.0.tgz
+npm install /path/to/reviewed/mangrove-ai-sdk-1.8.0.tgz
 ```
 
 When installing a registry release, verify its exact version and package identity
@@ -165,8 +163,8 @@ claim about the currently published package or deployed service.
 The named helpers are `users`, `signals`, `strategies`, `strategyWorkflow` and `backtesting`.
 Other declared REST operations use `client.request(operation, options)`, with
 generated path, parameter, body and response types. This is not Python helper
-parity. The current classification has 280 core/Oracle proxy method/path keys,
-including 12 v2 operations: 276 JSON/no-content, one separate redirect flow and
+parity. The current classification has 282 core/Oracle proxy method/path keys,
+including 12 v2 operations: 278 JSON/no-content, one separate redirect flow and
 three streaming/non-JSON operations. Counts describe pinned declarations, not live
 endpoint acceptance. The JSON transport does not perform the redirect or consume
 those streams. Operation keys include the HTTP method and exact versioned path:

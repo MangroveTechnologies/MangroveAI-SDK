@@ -2,7 +2,17 @@
 
 Issue: https://github.com/MangroveTechnologies/MangroveAI-SDK/issues/66
 
-## Current packages and paper cost quote candidates (2026-12-06 UTC)
+## Funded retest release preparation (2026-12-24 Central)
+
+[Python 2.9.0](https://github.com/MangroveTechnologies/MangroveAI-SDK/releases/tag/v2.9.0)
+and [TypeScript 1.7.0](https://github.com/MangroveTechnologies/MangroveAI-SDK/releases/tag/typescript-v1.7.0)
+shipped on December 7. PyPI and npm still list these versions. The next minor
+releases include [funded V3 retests](https://github.com/MangroveTechnologies/MangroveAI-SDK/pull/110).
+The public contracts match the offline MangroveAI 7.19.1 export. Verify the hosted
+save and retest before publishing either package. The earlier release instructions
+below are historical.
+
+## Paper cost quote preparation (2026-12-06 UTC)
 
 Python [`mangroveai` 2.8.2](https://pypi.org/project/mangroveai/2.8.2/) is published
 from SDK source `bf6916a91e4899d67c18960c60ddb776e18f9a6c`

@@ -157,7 +157,7 @@ void sdk.strategyWorkflow.saveStrategy({ body: {
 } });
 void sdk.strategyWorkflow.runBacktest({ body: {
   strategy_id: 'fixture-id', start_date: '2026-08-01', end_date: '2026-09-01',
-  initial_balance: 10000, initial_asset_balance: 0,
+  initial_balance: 10000, initial_asset_balance: 0, engine_generation: 18,
 } });
 
 // The named local snapshot read uses the canonical server operation contract.

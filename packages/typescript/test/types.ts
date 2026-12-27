@@ -156,7 +156,7 @@ void sdk.strategyWorkflow.saveStrategy({ body: {
   source_data_file_path: 'input-2026-08/eth_binance_4h.csv',
 } });
 void sdk.strategyWorkflow.runBacktest({ body: {
-  strategy_id: 'fixture-id', start_date: '2026-08-01', end_date: '2026-09-01',
+  strategy_id: 'fixture-id', start_date: '2026-08-01T00:00:00Z', end_date: '2026-09-01T00:00:00Z',
   initial_balance: 10000, initial_asset_balance: 0, engine_generation: 18,
 } });
 

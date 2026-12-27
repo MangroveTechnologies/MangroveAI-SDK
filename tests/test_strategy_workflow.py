@@ -145,8 +145,9 @@ def test_skill_optional_tools_are_typed_and_backwards_compatible():
     assert SkillDocument(**body, optional_tools=['propose_adopt']).optional_tools == ['propose_adopt']
 
 
+@pytest.mark.parametrize('end', ['2026-09-01', '2026-09-01T00:00:00Z'])
 @pytest.mark.parametrize('cash,units', [(10000.0, 0.0), (0.0, 12.5), (None, None)])
-def test_backtest_opening_balances_preserve_zero_and_allow_server_defaults(cash, units):
+def test_backtest_opening_balances_preserve_zero_and_allow_server_defaults(cash, units, end):
     mock = MockTransport()
     balances = {'initial_balance': cash, 'initial_asset_balance': units}
     opening = balances if cash is not None else {'initial_balance': 5000.0, 'initial_asset_balance': 2.0}
@@ -154,10 +155,10 @@ def test_backtest_opening_balances_preserve_zero_and_allow_server_defaults(cash,
     mock.add_response('POST', '/strategy-workflow/run_backtest', json=response)
     client = MangroveAI(api_key='test_key', environment='local', httpx_client=mock)
 
-    result = client.strategy_workflow.run_backtest('s1', '2026-08-01', '2026-09-01', engine_generation=18, **balances)
+    result = client.strategy_workflow.run_backtest('s1', '2026-08-01', end, engine_generation=18, **balances)
 
     assert result == response
-    expected = {'strategy_id': 's1', 'start_date': '2026-08-01', 'end_date': '2026-09-01', 'engine_generation': 18}
+    expected = {'strategy_id': 's1', 'start_date': '2026-08-01', 'end_date': end, 'engine_generation': 18}
     if cash is not None:
         expected.update(balances)
     assert mock.requests[-1].json == expected

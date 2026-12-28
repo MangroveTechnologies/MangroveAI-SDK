@@ -160,9 +160,16 @@ The examples use the clients from [First API call](#first-api-call). Replace
 covered by its market data. Each example submits one simulation and can consume
 backtest quota. It does not start trading or deposit funds.
 
+For an exact replay, match the original UTC boundaries. A generation 18
+single-asset sweep labeled August 1 to September 1 stops at midnight as
+September 1 begins. Passing just `2026-09-01` to the saved-strategy workflow
+includes September 1 as well. On a continuous hourly market that adds 24 bars.
+Use the timestamps below for August alone. Keep a date-only end when you
+intend to include the whole last day.
+
 ```python
 run = client.strategy_workflow.run_backtest(
-    strategy_id, "2026-08-01", "2026-09-01",
+    strategy_id, "2026-08-01T00:00:00Z", "2026-09-01T00:00:00Z",
     initial_balance=10000, initial_asset_balance=0, engine_generation=18,
 )
 print(run["backtest_id"], run["generation"], run["opening_balances"])
@@ -170,7 +177,8 @@ print(run["backtest_id"], run["generation"], run["opening_balances"])
 
 ```typescript
 const run = await client.strategyWorkflow.runBacktest({ body: {
-  strategy_id: strategyId, start_date: "2026-08-01", end_date: "2026-09-01",
+  strategy_id: strategyId,
+  start_date: "2026-08-01T00:00:00Z", end_date: "2026-09-01T00:00:00Z",
   initial_balance: 10000, initial_asset_balance: 0, engine_generation: 18,
 } });
 console.log(run);
@@ -180,7 +188,7 @@ console.log(run);
   Pass both values together, including zero. Omit both only to reuse opening
   balances recorded with a V3 source run. If those are missing, supply the pair.
 - For a historical comparison, set the original engine generation explicitly.
-  Omitting it selects the server default. Check the returned `generation`,
+  Omitting it selects the server default. Check the returned `window`, `generation`,
   `opening_balances`, market and costs before comparing results. If the service
   asks you to confirm signal defaults, review them before setting
   `acknowledge_defaults` to true.

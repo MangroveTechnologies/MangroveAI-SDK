@@ -218,7 +218,7 @@ test('canonical V3 workflow carries the source dataset and zero opening units', 
     source_data_file_path: 'input-2026-08/eth_binance_4h.csv',
   };
   const backtest = {
-    strategy_id: 's1', start_date: '2026-08-01', end_date: '2026-09-01', ...opening, engine_generation: 18,
+    strategy_id: 's1', start_date: '2026-08-01T00:00:00Z', end_date: '2026-09-01T00:00:00Z', ...opening, engine_generation: 18,
   };
   const calls = [
     ['/api/v1/strategy-workflow/save_strategy', save, saved],
